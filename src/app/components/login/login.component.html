@@ -1,0 +1,51 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+
+    <!-- Imagen principal -->
+    <div class="col-lg-9 d-none d-lg-flex p-0 ">
+      <img
+        src="assets/img/login.png"
+        alt="Imagen de Login"
+        class="img-login"
+      />
+
+    </div>
+
+    <!-- Sección difuminada con logo arriba -->
+    <div class="col-lg-3 d-flex flex-column justify-content-center p-4 login-blur position-relative">
+      <div class="row">
+        <!-- Logo arriba -->
+        <div class="text-center position-relative z-1">
+          <img src="assets/img/logo.png" alt="Logo" class="img-fluid mb-3" style="max-width: 350px;" />
+        </div>
+      </div>
+
+      <div class="row mt-auto">
+        <!-- Formulario centrado -->
+        <div class="position-relative z-1">
+          <div class="card">
+            <div class="card-body mt-4">
+              <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="mb-3">
+                  <label for="email" class="form-label">Correo Electrónico</label>
+                  <input type="email" class="form-control" id="email" formControlName="email" placeholder="Correo Electrónico" [class.is-invalid]="invalido == true"/>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label">Contraseña</label>
+                  <input type="password" class="form-control" id="password" formControlName="password" placeholder="Contraseña" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-5">Iniciar Sesión</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Espacio inferior para que no quede muy ajustado -->
+      <div class="z-1"></div>
+
+    </div>
+  </div>
+</div>
