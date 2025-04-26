@@ -15,6 +15,7 @@ export class LoginComponent implements OnInit{
   loginForm: FormGroup;
   invalido: boolean;
   loginDto: LoginDTO;
+  rol: string;
 
   @Output() loginEvent = new EventEmitter<{ email: string, password: string }>();
 
@@ -35,11 +36,24 @@ export class LoginComponent implements OnInit{
           this.cookiesService.set('SSOPREVJWT', response.token);
           this.authTokenService.setToken();
           this.authService.userData = this.authTokenService.getTokenData().rol[0].authority;
+          this.rol = this.authTokenService.getTokenData().rol[0].authority;
+          switch (this.rol) {
+            case "recepcionista":
+              this.router.navigate(['/recepcion']);
+              break;
+            case "administrador":
+              this.router.navigate(['/recepcion']);
+              break;
+            case "limpieza":
+              this.router.navigate(['/limpieza']);
+              break;
+            default:
+              this.router.navigate(['/login']);
+              break;
+          }
           if (this.cookiesService.check('SSOPREVJWT')) {
             if(this.authTokenService.getTokenData().rol[0].authority == "administrador"){
-
               this.router.navigate(['/recepcion']);
-
             }
           }
         },
