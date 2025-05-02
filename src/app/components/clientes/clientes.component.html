@@ -1,0 +1,58 @@
+<div class="d-flex flex-column min-vh-100">
+  <app-header></app-header>
+  <div class="flex-grow-1 body-scale">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col contenedor-tabla mx-5">
+          <p-table #dt [value]="clientes" [paginator]="true" [rows]="5"
+                   [globalFilterFields]="['dni', 'nombre', 'apellidos', 'email', 'telefono', 'direccion']">
+
+            <!-- Barra de búsqueda -->
+            <ng-template pTemplate="caption">
+              <div class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Buscar clientes..."/>
+              </div>
+            </ng-template>
+
+            <!-- Cabecera -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>DNI</th>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Fecha Registro</th>
+                <th>Acciones</th>
+              </tr>
+            </ng-template>
+
+            <!-- Cuerpo -->
+            <ng-template pTemplate="body" let-cliente>
+              <tr>
+                <td>{{ cliente.dni }}</td>
+                <td>{{ cliente.nombre }}</td>
+                <td>{{ cliente.apellidos }}</td>
+                <td>{{ cliente.email }}</td>
+                <td>{{ cliente.telefono }}</td>
+                <td>{{ cliente.direccion }}</td>
+                <td>{{ cliente.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                  <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2"
+                          (click)="editarCliente(cliente)"></button>
+                  <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                          (click)="eliminarCliente(cliente)"></button>
+                </td>
+              </tr>
+            </ng-template>
+
+          </p-table>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

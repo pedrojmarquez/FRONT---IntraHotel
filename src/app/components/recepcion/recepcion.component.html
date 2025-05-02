@@ -1,2 +1,13 @@
-<app-header></app-header>
-<app-footer></app-footer>
+<div class="d-flex flex-column min-vh-100">
+  <app-header></app-header>
+  <div class="flex-grow-1 body-scale">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col">
+          <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="200" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

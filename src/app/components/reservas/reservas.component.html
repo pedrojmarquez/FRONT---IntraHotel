@@ -1,0 +1,180 @@
+<div class="d-flex flex-column min-vh-100">
+  <app-header></app-header>
+  <div class="flex-grow-1 body-scale">
+    <div class="container-fluid">
+      <div class="row m-4 g-3">
+        <div class="col">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+            <div class="knob-title">Reservas</div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+            <div class="knob-title">Nº Habitaciones</div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numConfirmadas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+            <div class="knob-title">Confirmadas</div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8"
+                    valueColor="SlateGray" rangeColor="MediumTurquoise"></p-knob>
+            <div class="knob-title">Pendientes</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col">
+          <p-table #dt [value]="reservas" [paginator]="true" [rows]="5"
+                   [globalFilterFields]="['cliente.dni', 'cliente.nombre', 'cliente.apellidos', 'habitacion.numeroHabitacion', 'estadosReserva.nombre']">
+
+            <!-- Barra de búsqueda y boton check-in -->
+            <ng-template pTemplate="caption">
+              <div class="row ">
+                <div class="col-6 d-flex ">
+                  <!-- From Uiverse.io by sarra-thabet -->
+                  <button class="boton m-3" data-bs-toggle="modal" data-bs-target="#modalCheckin">
+                    <i class="pi pi-plus-circle"></i>
+                    <span>Check-in</span>
+                  </button>
+                </div>
+
+
+                <div class="col-6">
+                  <div class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input class="mx-3" pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Buscar reservas..."/>
+                  </div>
+                </div>
+              </div>
+
+            </ng-template>
+
+            <!-- Cabecera -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th> </th>
+                <th> </th>
+                <th>Nombre</th>
+                <th>DNI</th>
+                <th class="text-center">Nº Habitacion</th>
+                <th>Fecha entrada</th>
+                <th>Fecha salida</th>
+                <th class="text-center">Precio</th>
+                <th>Fecha Reserva</th>
+                <th class="text-center">Estado</th>
+              </tr>
+            </ng-template>
+
+            <!-- Cuerpo -->
+            <ng-template pTemplate="body" let-reserva>
+              <tr>
+                <td><i class="pi pi-pencil" style="color: #0a97e8"></i></td>
+                <td><i class="pi pi-trash" style="color: #ff5151"></i></td>
+                <td>{{ reserva.cliente.nombre }} {{ reserva.cliente.apellidos }}</td>
+                <td>{{ reserva.cliente.dni }}</td>
+                <td class="text-center">{{ reserva.habitacion.numeroHabitacion }}</td>
+                <td>{{ reserva.fechaEntrada | date: 'MM/dd/yyyy' }}</td>
+                <td>{{ reserva.fechaSalida | date: 'MM/dd/yyyy' }}</td>
+                <td class="text-center">{{ reserva.precioTotal | currency:'EUR':'symbol':'1.2-2' }}</td>
+                <td>{{ reserva.fechaReserva | date: 'MM/dd/yyyy' }}</td>
+
+                <td [ngSwitch]="reserva.estadosReserva.nombre" class="text-center">
+                  <i *ngSwitchCase="'Pendiente'" class="bi bi-circle-fill puntero" style="color: #0a97e8" (click)="showDialog(reserva)"></i>
+                  <i *ngSwitchCase="'Cancelada'" class="bi bi-circle-fill puntero" style="color: #9037df" (click)="showDialog(reserva)"></i>
+                  <i *ngSwitchCase="'Finalizada'" class="bi bi-circle-fill puntero" style="color: #ff5151" (click)="showDialog(reserva)"></i>
+                  <i *ngSwitchCase="'Confirmada'" class="bi bi-circle-fill puntero" style="color: #5ba821" (click)="showDialog(reserva)"></i>
+                </td>
+              </tr>
+            </ng-template>
+
+          </p-table>
+
+          <!-- Dialogo para cambiar estado de la reserva -->
+          <p-dialog
+            [(visible)]="visible"
+            [modal]="true"
+            [dismissableMask]="false"
+            [baseZIndex]="10000"
+            [style]="{ width: 'auto', height: 'auto', right: '0', top: '0', margin: '0' }"
+            [position]="'right'"
+            [draggable]="false"
+            [resizable]="false"
+            header="Cambiar de estado la reserva"
+            styleClass="mi-dialogo">
+
+            <div class="list-group">
+              <ng-container *ngFor="let estado of estadosReserva">
+                <div *ngIf="reservaSeleccionada?.estadosReserva.nombre === estado.nombre; else noSeleccionado"
+                     class="list-group-item active list-group-item-action puntero"
+                     (click)="seleccionarEstado(estado)">
+                  <div class="row">
+                    <div class="col-2 text-center">
+                      <div [ngSwitch]="estado.nombre">
+                        <i *ngSwitchCase="'Pendiente'" class=" bi bi-circle-fill puntero" style="color: #0a97e8"></i>
+                        <i *ngSwitchCase="'Cancelada'" class=" bi bi-circle-fill puntero" style="color: #9037df"></i>
+                        <i *ngSwitchCase="'Finalizada'" class="bi bi-circle-fill puntero" style="color: #ff5151"></i>
+                        <i *ngSwitchCase="'Confirmada'" class="bi bi-circle-fill puntero" style="color: #5ba821"></i>
+                      </div>
+                    </div>
+                    <div class="col">
+                      {{ estado.nombre }}
+                    </div>
+                  </div>
+                </div>
+                <ng-template #noSeleccionado>
+                  <div class="list-group-item list-group-item-action puntero"
+                       (click)="seleccionarEstado(estado)">
+                    <div class="row">
+                      <div class="col-2 text-center">
+                        <div [ngSwitch]="estado.nombre">
+                          <i *ngSwitchCase="'Pendiente'" class=" bi bi-circle-fill puntero" style="color: #0a97e8"></i>
+                          <i *ngSwitchCase="'Cancelada'" class=" bi bi-circle-fill puntero" style="color: #9037df"></i>
+                          <i *ngSwitchCase="'Finalizada'" class="bi bi-circle-fill puntero" style="color: #ff5151"></i>
+                          <i *ngSwitchCase="'Confirmada'" class="bi bi-circle-fill puntero" style="color: #5ba821"></i>
+                        </div>
+                      </div>
+                      <div class="col">
+                        {{ estado.nombre }}
+                      </div>
+                    </div>
+                  </div>
+                </ng-template>
+              </ng-container>
+            </div>
+
+            <p-footer class="d-flex justify-content-center align-items-center">
+              <p [ngSwitch]="this.estadoActual?.nombre" class="mx-5 m-1">Estado actual:
+                <i *ngSwitchCase="'Pendiente'" class=" bi bi-circle-fill puntero mx-2" style="color: #0a97e8"></i>
+                <i *ngSwitchCase="'Cancelada'" class=" bi bi-circle-fill puntero mx-2" style="color: #9037df"></i>
+                <i *ngSwitchCase="'Finalizada'" class="bi bi-circle-fill puntero mx-2" style="color: #ff5151"></i>
+                <i *ngSwitchCase="'Confirmada'" class="bi bi-circle-fill puntero mx-2" style="color: #5ba821"></i>
+              </p>
+              <button class="btn mx-3 text-white" (click)="cancelarEstado()"
+                      style="border-radius: 10px; background-color: #9c9999">Cancelar
+              </button>
+              <button class="btn mx-1 text-white" (click)="cambiarEstadoReserva()"
+                      style="border-radius: 10px ; background-color: #79b860">Guardar
+              </button>
+            </p-footer>
+          </p-dialog>
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+  <p-toast></p-toast>
+  <app-check-in></app-check-in>
+</div>

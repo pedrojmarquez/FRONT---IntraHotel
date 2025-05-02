@@ -1,0 +1,384 @@
+/* Estilo para la tabla */
+::ng-deep p-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden; /* Esto previene el desbordamiento */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+/* Cabecera de la tabla */
+::ng-deep p-table thead {
+  background-color: #79b860; /* Verde vibrante */
+  color: #fff;
+}
+
+::ng-deep p-table thead th {
+  padding: 14px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  overflow-x: hidden;
+
+}
+
+/* Estilo para las filas de la tabla */
+::ng-deep p-table tbody tr {
+  background-color: #fafafa;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  transform-origin: center center; /* Establece el punto de origen en el centro */
+  box-sizing: border-box; /* Asegura que el borde y el padding estén dentro de las dimensiones */
+  overflow-x: hidden;
+
+}
+
+::ng-deep p-table tbody tr:hover {
+  background-color: #e8f5e9; /* Fondo verde suave al pasar el ratón */
+  transform: translateY(-2px);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+
+  overflow-x: hidden;
+
+}
+
+/* Celdas de la tabla */
+::ng-deep p-table tbody td {
+  padding: 14px 20px;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  overflow-x: hidden;
+
+}
+
+/* Barra de búsqueda */
+::ng-deep .p-input-icon-left {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 25px;
+  border: 1px solid #5ba821; /* Borde verde */
+  background-color: #f4f4f4;
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .p-input-icon-left input {
+  margin-right: 10px;
+  border: none;
+  outline: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 25px;
+  background-color: #f4f4f4;
+  font-size: 14px;
+}
+
+::ng-deep .p-input-icon-left i {
+  color: #2e7d32; /* Icono verde */
+  margin-right: 20px;
+}
+
+/* Botones de acción */
+::ng-deep .p-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+::ng-deep .p-button-rounded {
+  border-radius: 25px;
+}
+
+::ng-deep .p-button-success {
+  background-color: #2e7d32; /* Verde brillante */
+  border: none;
+  color: #fff;
+}
+
+::ng-deep .p-button-success:hover {
+  background-color: #1b5e20; /* Verde más oscuro */
+  transform: scale(1.05);
+}
+
+::ng-deep .p-button-danger {
+  background-color: #f44336; /* Rojo para el botón de eliminar */
+  border: none;
+  color: #fff;
+}
+
+::ng-deep .p-button-danger:hover {
+  background-color: #d32f2f; /* Rojo oscuro */
+  transform: scale(1.05);
+}
+
+/* Paginación */
+::ng-deep .p-paginator {
+
+  border-radius: 30px;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+::ng-deep .p-paginator button {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  color: #2e7d32;
+  border-radius: 25px;
+  padding: 8px 16px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::ng-deep .p-paginator button:hover {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+/* Celdas de acciones (íconos) */
+::ng-deep .p-table .p-button {
+  padding: 8px 10px;
+  border-radius: 50%;
+}
+
+::ng-deep .p-table .p-button:hover {
+  transform: scale(0.3);
+  background-color: #e8f5e9; /* Fondo verde claro al pasar el ratón */
+}
+
+/* Pie de la tabla */
+::ng-deep p-table tfoot {
+  background-color: #f4f4f4;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+/* Estilo para el pie de página */
+::ng-deep p-table tfoot td {
+  font-size: 14px;
+  color: #666;
+}
+.contenedor-tabla {
+  overflow-x: hidden;
+}
+
+
+/* From Uiverse.io by sarra-thabet */
+.boton {
+  background: transparent;
+  position: relative;
+  padding: 5px 15px;
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 3px solid #79b860;
+  border-radius: 25px;
+  outline: none;
+  overflow: hidden;
+  color: #79b860;
+  transition: color 0.3s 0.1s ease-out;
+  text-align: center;
+}
+
+.boton span {
+  margin: 10px;
+}
+
+.boton::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  content: "";
+  border-radius: 50%;
+  display: block;
+  width: 20em;
+  height: 20em;
+  left: -5em;
+  text-align: center;
+  transition: box-shadow 0.5s ease-out;
+  z-index: -1;
+}
+
+.boton:hover {
+  color: #fff;
+  border: 3px solid #79b860;
+}
+
+.boton:hover::before {
+  box-shadow: inset 0 0 0 10em #79b860;
+}
+
+
+
+
+/* Estilos básicos para el p-dialog */
+:host ::ng-deep .p-dialog {
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Cabecera del diálogo */
+:host ::ng-deep .p-dialog .p-dialog-header {
+  background-color: #79b860 ;
+  color: white ;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+::ng-deep .p-dialog.mi-dialogo .p-dialog-header-icon {
+  color: white !important;
+}
+
+
+/* Cuerpo del diálogo */
+:host ::ng-deep .p-dialog .p-dialog-content {
+  padding: 1.5rem;
+  font-size: 1rem;
+  color: #000000;
+}
+
+/* Footer del diálogo (si tienes botones) */
+:host ::ng-deep .p-dialog .p-dialog-footer {
+  background: #f5f7fa;
+  padding: 1rem;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Botones dentro del footer */
+:host ::ng-deep .p-dialog .p-dialog-footer button {
+  min-width: 100px;
+}
+
+/* Animación suave al aparecer */
+:host ::ng-deep .p-dialog-mask.p-component-overlay {
+  animation: fadeInDialog 0.3s ease;
+}
+
+@keyframes fadeInDialog {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+::ng-deep .estados-listbox .p-listbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+::ng-deep .estados-listbox .p-listbox-item::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+::ng-deep .estados-listbox .p-listbox-item:nth-child(1)::before {
+  background-color: green;
+}
+::ng-deep .estados-listbox .p-listbox-item:nth-child(2)::before {
+  background-color: orange;
+}
+::ng-deep .estados-listbox .p-listbox-item:nth-child(3)::before {
+  background-color: red;
+}
+
+
+
+
+
+
+
+.list-group-item.active {
+  background-color: #bfffab !important;  /* Cambia este color al que desees */
+  color: black !important;
+  border: #bfffab;
+}
+
+.list-group-item {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f1f1f1;  /* Cambia el color cuando pases el mouse sobre el item */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.knob-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.knob-card:hover {
+  transform: translateY(-4px);
+}
+
+.knob-title {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+::ng-deep .p-knob {
+  font-size: 1.2rem;
+}
+
+::ng-deep .p-knob .p-knob-range {
+  stroke: #e0e0e0;
+}
+
+::ng-deep .p-knob .p-knob-value {
+  stroke: #000000;  /*puedes personalizar por tipo de dato*/
+}
+
+::ng-deep .p-knob .p-knob-text {
+  fill: #333;
+  font-weight: bold;
+}
+

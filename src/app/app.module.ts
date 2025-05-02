@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import {LOCALE_ID, NgModule} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -12,19 +12,66 @@ import { RecepcionComponent } from './components/recepcion/recepcion.component';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
 
+import {RouterModule} from "@angular/router";
+
+import {CommonModule} from "@angular/common";
+import {TableModule} from "primeng/table";
+import {ButtonModule} from "primeng/button";
+import { ReservasComponent } from './components/reservas/reservas.component';
+import { ClientesComponent } from './components/clientes/clientes.component';
+import {KnobModule} from "primeng/knob";
+import { HabitacionesComponent } from './components/habitaciones/habitaciones.component';
+import { CheckInComponent } from './components/modals/check-in/check-in.component';
+import { registerLocaleData } from '@angular/common';
+import localeEs from '@angular/common/locales/es';
+import {ToastModule} from "primeng/toast";
+import {OverlayPanelModule} from "primeng/overlaypanel";
+import {DialogModule} from "primeng/dialog";
+import {AvatarModule} from "primeng/avatar";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {ListboxModule} from "primeng/listbox";
+import {InputTextModule} from "primeng/inputtext";
+import { MessageService } from 'primeng/api';
+
+registerLocaleData(localeEs, 'es');
+
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     RecepcionComponent,
     HeaderComponent,
-    FooterComponent
+    FooterComponent,
+    ReservasComponent,
+    ClientesComponent,
+    HabitacionesComponent,
+    CheckInComponent
   ],
-  imports: [BrowserModule, AppRoutingModule, HttpClientModule, ReactiveFormsModule, FormsModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule,
+    ReactiveFormsModule,
+    FormsModule,
+    RouterModule,
+    TableModule,
+    ButtonModule,
+    CommonModule,
+    KnobModule,
+    ToastModule,
+    OverlayPanelModule,
+    DialogModule,
+    AvatarModule,
+    BrowserAnimationsModule,
+    ListboxModule,
+    InputTextModule,
+  ],
   providers: [
     AuthTokenService,
     HttpClient,
-    CookieService
+    MessageService,
+    CookieService,
+    { provide: LOCALE_ID, useValue: 'es' }
   ],
   bootstrap: [AppComponent]
 })
