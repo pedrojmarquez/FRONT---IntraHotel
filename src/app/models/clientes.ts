@@ -1,7 +1,7 @@
 export interface Clientes {
   id?: number;
   dni?: string;
-  nombres?: string;
+  nombre?: string;
   apellidos?: string;
   email?: string;
   telefono?: string;

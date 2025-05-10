@@ -1,14 +1,15 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Reservas} from "../../models/reservas";
 import {ReservasService} from "../../services/reservas.service";
 import {MessageService} from "primeng/api";
+import {Subscription} from "rxjs";
 
 @Component({
   selector: 'app-reservas',
   templateUrl: './reservas.component.html',
   styleUrls: ['./reservas.component.css']
 })
-export class ReservasComponent implements OnInit{
+export class ReservasComponent implements OnInit , OnDestroy{
   numRreservas = 0;
   numHabitaciones = 0;
   numConfirmadas = 0;
@@ -25,6 +26,8 @@ export class ReservasComponent implements OnInit{
   searchValue: string = '';  // Valor del input para búsqueda
   @ViewChild('dt') dt: any;
   estadosReserva: any[];
+
+  private subscription: Subscription;
 
 
   constructor(private reservasService: ReservasService,
@@ -48,8 +51,12 @@ export class ReservasComponent implements OnInit{
   }
 
   ngOnInit() {
-    // Simula la carga de las reservas
-
+    this.subscription = this.reservasService.refrescarTabla$.subscribe(() => {
+      this.cargarReservas();
+    });
+  }
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 

@@ -16,6 +16,9 @@ export class ClientesService {
   getClientes() :Observable<any>{
     return this.authTokenService.get(this.ruta);
   }
+  saveCliente(cliente) :Observable<any>{
+    return this.authTokenService.post(this.ruta+"/save", cliente);
+  }
 
 
 }

@@ -111,3 +111,205 @@
   /*backdrop-filter: blur(1px); !* efecto de desenfoque opcional *!*/
 }
 
+
+
+
+
+
+
+
+
+
+/*ESTILOS DE TIMELINE*/
+
+.timeline-steps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap
+}
+
+.timeline-steps .timeline-step {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 1rem
+}
+
+@media (min-width:768px) {
+  .timeline-steps .timeline-step:not(:last-child):after {
+    content: "";
+    display: block;
+    border-top: .25rem dotted #5e8351;
+    width: 3.46rem;
+    position: absolute;
+    left: 7rem;
+    top: .7rem
+  }
+  .timeline-steps .timeline-step:not(:first-child):before {
+    content: "";
+    display: block;
+    border-top: .25rem dotted #5e8351;
+    width: 3.8125rem;
+    position: absolute;
+    right: 7.5rem;
+    top: .7rem
+  }
+}
+
+.timeline-steps .timeline-content {
+  width: 10rem;
+  text-align: center
+}
+
+.timeline-steps .timeline-content .inner-circle {
+  border-radius: 1.5rem;
+  height: 1rem;
+  width: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #5e8351
+}
+
+.timeline-steps .timeline-content .inner-circle:before {
+  content: "";
+  background-color: #5e8351;
+  display: inline-block;
+  height: 3rem;
+  width: 3rem;
+  min-width: 3rem;
+  border-radius: 6.25rem;
+  opacity: .5
+}
+
+
+
+
+/* Contenedor del input group */
+.input-group {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #79b860;
+}
+
+/* Estilo del texto/icono a la izquierda */
+.input-group .input-group-text {
+  background-color: #79b860;
+  color: white;
+}
+
+/* Input de texto */
+.form-control {
+  border-radius: 8px 8px 8px 8px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Focus verde */
+.form-control:focus {
+  border-color: #79b860 !important;
+  box-shadow: 0 0 0 0.25rem rgba(121, 184, 96, 0.3);
+  outline: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* From Uiverse.io by bociKond */
+/* Hide the default checkbox */
+.container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  --clr: #79b860;
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  background-color: #ccc;
+  border-radius: 50%;
+  transition: 300ms;
+}
+
+/* When the checkbox is checked, add a blue background */
+.container input:checked ~ .checkmark {
+  background-color: var(--clr);
+  border-radius: .5rem;
+  animation: pulse 500ms ease-in-out;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.container .checkmark:after {
+  left: 0.45em;
+  top: 0.25em;
+  width: 0.3em;
+  height: 0.55em;
+  border: solid #ffffff;
+  border-width: 0 0.15em 0.15em 0;
+  transform: rotate(45deg);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 #79b86090;
+    rotate: 20deg;
+  }
+
+  50% {
+    rotate: -20deg;
+  }
+
+  75% {
+    box-shadow: 0 0 0 10px #79b86060;
+  }
+
+  100% {
+    box-shadow: 0 0 0 13px #79b86030;
+    rotate: 0;
+  }
+}
+

@@ -14,7 +14,7 @@ import { FooterComponent } from './components/footer/footer.component';
 
 import {RouterModule} from "@angular/router";
 
-import {CommonModule} from "@angular/common";
+import {CommonModule, DatePipe} from "@angular/common";
 import {TableModule} from "primeng/table";
 import {ButtonModule} from "primeng/button";
 import { ReservasComponent } from './components/reservas/reservas.component';
@@ -32,6 +32,10 @@ import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {ListboxModule} from "primeng/listbox";
 import {InputTextModule} from "primeng/inputtext";
 import { MessageService } from 'primeng/api';
+import { TimelineModule } from 'primeng/timeline';
+import { SeleccionHabitacionComponent } from './components/modals/seleccion-habitacion/seleccion-habitacion.component';
+import { ResumenComponent } from './components/modals/resumen/resumen.component';
+import {CalendarModule} from "primeng/calendar";
 
 registerLocaleData(localeEs, 'es');
 
@@ -45,7 +49,9 @@ registerLocaleData(localeEs, 'es');
     ReservasComponent,
     ClientesComponent,
     HabitacionesComponent,
-    CheckInComponent
+    CheckInComponent,
+    SeleccionHabitacionComponent,
+    ResumenComponent
   ],
   imports: [
     BrowserModule,
@@ -65,6 +71,8 @@ registerLocaleData(localeEs, 'es');
     BrowserAnimationsModule,
     ListboxModule,
     InputTextModule,
+    TimelineModule,
+    CalendarModule
   ],
   providers: [
     AuthTokenService,

@@ -1,0 +1,214 @@
+<!-- MODAL ALERTA -->
+<div #modalSelecHabitacion class="modal fade show body-scale" id="modalSelecHabitacion" tabindex="-1" role="dialog"
+     aria-labelledby="modalSelecHabitacionLabel">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <form [formGroup]="selecHabitacionForm" (ngSubmit)="guardarHabitacion()">
+
+        <!-- MODAL HEADER -->
+        <div class="modal-header p-3 text-white" style="background-color: #79b860">
+          <h5 class="modal-title" id="modalSelecHabitacionLabel">Check-in</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+
+        <!-- MODAL BODY -->
+        <div class="modal-body">
+
+          <!-- TIMELINE -->
+          <div class="row">
+            <div class="col">
+              <div class="timeline-steps aos-init aos-animate" data-aos="fade-up">
+                <div class="timeline-step">
+                  <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2003">
+                    <div class="">
+                      <i class="bi bi-check-circle-fill" style="color: #5e8351"></i>
+                    </div>
+                    <p class="h6 mt-2 mb-1 fs-6">Ficha Cliente</p>
+                  </div>
+                </div>
+                <div class="timeline-step">
+                  <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2004">
+                    <div class="">
+                      <i class="bi bi-check-circle fs-4" style="color: #5e8351"></i>
+                    </div>
+                    <p class="h6 mt-2 mb-1 fs-5">Habitaciones</p>
+                  </div>
+                </div>
+                <div class="timeline-step">
+                  <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2005">
+                    <div class="">
+                      <i class="bi bi-record-circle" style="color: #5e8351"></i>
+                    </div>
+                    <p class="h6 mt-2 mb-1 text-secondary fs-6">Resumen</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- FORMULARIO -->
+          <div class="row">
+            <div class="col">
+              <div class="card" style="background-color: #f6f6f6">
+                <div class="card-body">
+
+                  <!-- FECHAS -->
+                  <div class="row">
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="fechaEntrada" class="form-label ">Fecha de entrada</label>
+                        <p-calendar (onSelect)="buscarDisponibilidad()" id="fechaEntrada"  formControlName="fechaEntrada" [minDate]="fechaActual" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de entrada"></p-calendar>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="fechaSalida" class="form-label">Fecha de salida</label>
+                        <p-calendar (onSelect)="buscarDisponibilidad()"  id="fechaSalida"  formControlName="fechaSalida" [minDate]="fechaMinSalida" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <!-- TIPO DE HABITACION y CAPACIDAD -->
+                  <div class="row">
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="tipoHabitacion" class="form-label">Tipo de habitación</label>
+                        <select (change)="buscarDisponibilidad()" [class.is-invalid]="validadorGenerico('tipoHabitacion')" class="form-select form-control" id="tipoHabitacion" formControlName="tipoHabitacion">
+                          <option value="" disabled>Seleccione...</option>
+                          <option *ngFor="let tipoHabitacion of this.tiposHabitaciones" [value]="tipoHabitacion">{{tipoHabitacion}}</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="capacidad" class="form-label">Capacidad</label>
+                        <select (change)="buscarDisponibilidad()" [class.is-invalid]="validadorGenerico('capacidad')" class="form-select form-control" id="capacidad" formControlName="capacidad">
+                          <option disabled value="">Seleccione...</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <hr class="mx-3" style="color: #79b860;border: 2px solid" >
+
+                  <!-- HABITACIONES DISPONIBLES y INFORMACION DE HABITACION -->
+                  <div class="row">
+                    <div class="col-4">
+                      <div class="row">
+                        <div class="mb-3" [formGroupName]="'habitacion'">
+                          <label for="idHabitacion" class="form-label">Habitaciones disponibles</label>
+                          <span class="badge mx-2" style="background-color: #79b860">{{ this.habitaciones.length }}</span>
+
+                          <select [class.is-invalid]="validadorGenerico('habitacion.idHabitacion')" class="form-select form-control" id="idHabitacion" formControlName="idHabitacion" (change)="seleccionarHabitacion($event)">
+                            <option disabled value="">Seleccione...</option>
+                            <option *ngFor="let habitacion of this.habitaciones" [value]="habitacion.idHabitacion" >
+                              ({{habitacion?.numeroHabitacion}}) {{habitacion?.tipo}} {{habitacion?.precioNoche}}€
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+
+
+                      <!-- SERVICIOS ADICIONALES -->
+                      <div class="row mx-2">
+                        <fieldset class="form-group border p-2 rounded" style="font-size: 0.9rem">
+                          <legend class="float-none w-auto px-2 " style="font-size: 1rem">Servicios adicionales</legend>
+
+                          <div [formGroupName]="'serviciosAdicionales'">
+                            <div class="row">
+                              <div class="col-3 form-check ">
+                                <label class="container form-check-label">
+                                  <input class="form-check-input" type="checkbox" formControlName="Parking" id="Parking">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p class="mx-2">Parking</p>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-3 form-check">
+                                <label class="container form-check-label">
+                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p class="mx-2">SPA</p>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-3 form-check">
+                                <label class="container form-check-label">
+                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p class="mx-2">Desayuno buffet</p>
+                              </div>
+                            </div>
+                          </div>
+
+                        </fieldset>
+                      </div>
+
+
+                    </div>
+                    <div class="col mt-4">
+                      <div *ngIf="this.habitacionSeleccionada">
+                        <div class="card shadow-sm mt-2" style="background-color: #ffffff; border-left: 5px solid #79b860;">
+                          <div class="card-body">
+                            <h5 class="card-title mb-3">
+                              Habitación {{ habitacionSeleccionada?.numeroHabitacion }} - <span class="badge bg-warning mx-1">{{ habitacionSeleccionada?.tipo }}</span>
+                            </h5>
+                            <p class="card-text mb-1"><strong>Precio por noche:</strong> {{ habitacionSeleccionada?.precioNoche }}€</p>
+                            <p class="card-text mb-1"><strong>Capacidad:</strong> {{ habitacionSeleccionada?.capacidad }} persona(s)</p>
+                            <p class="card-text mb-1"><strong>Descripción:</strong> {{ habitacionSeleccionada?.descripcion }}</p>
+                            <p class="card-text mb-0">
+                              <strong>Estado:</strong>
+                              <span [ngClass]="{
+                                'text-success': habitacionSeleccionada?.estadoHabitacion?.nombre === 'Disponible',
+                                'text-danger': habitacionSeleccionada?.estadoHabitacion?.nombre !== 'Disponible'
+                              }">
+                                {{ habitacionSeleccionada?.estadoHabitacion?.nombre }}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- MODAL FOOTER -->
+        <div class="modal-footer p-2">
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-toggle="modal" data-bs-target="#modalCheckin" (click)="cerrarModal()">Volver</button>
+          <button *ngIf="this.selecHabitacionForm.valid else novalido" type="submit" class="btn text-white " style="background-color: #79b860" data-bs-toggle="modal" data-bs-target="#modalResumen">Siguiente</button>
+
+          <ng-template #novalido>
+            <button type="submit" class="btn text-white " style="background-color: #79b860" >Siguiente</button>
+          </ng-template>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<app-resumen [habitacionSeleccionada]="this.habitacionSeleccionada" [fechas]="this.fechas" [cliente]="this.cliente" [serviciosAdicionales]="this.serviciosAdicionales"></app-resumen>

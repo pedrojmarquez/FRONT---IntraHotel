@@ -1,0 +1,127 @@
+<div #modalResumen class="modal fade show" id="modalResumen" tabindex="-1" aria-labelledby="modalResumenLabel">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header p-3 text-white" style="background-color: #79b860">
+        <h5 class="modal-title" id="modalResumenLabel">Check-in (Resumen)</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-1">
+
+        <!-- TIMELINE -->
+        <div class="row">
+          <div class="col">
+            <div class="timeline-steps aos-init aos-animate" data-aos="fade-up">
+              <div class="timeline-step">
+                <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2003">
+                  <div class="">
+                    <i class="bi bi-check-circle-fill" style="color: #5e8351"></i>
+                  </div>
+                  <p class="h6 mt-2 mb-1 fs-6">Ficha Cliente</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2004">
+                  <div class="">
+                    <i class="bi bi-check-circle-fill" style="color: #5e8351"></i>
+                  </div>
+                  <p class="h6 mt-2 mb-1 fs-6">Habitaciones</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-content" data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-content="And here's some amazing content. It's very engaging. Right?" data-original-title="2005">
+                  <div class="">
+                    <i class="bi bi-record-circle-fill fs-4" style="color: #5e8351" ></i>
+                  </div>
+                  <p class="h6 mt-2 mb-1 fs-5">Resumen</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- RESUMEN -->
+        <div class="row mx-2 my-2">
+
+          <!-- FECHAS Y CLIENTE -->
+          <div class="col-5 mx-2">
+            <!-- FECHAS -->
+            <div class="row">
+              <div class="card p-0 my-1">
+                <div class="card-header text-white" style="background-color: #79b860">
+                  <h5 class="card-title">Fechas de Reserva</h5>
+                </div>
+                <div class="card-body">
+                  <p class="card-text mb-1"><strong>Fecha Entrada:</strong> {{ this.fechas?.fechaEntrada | date: 'dd/MM/yyyy HH:mm'}}</p>
+                  <p class="card-text mb-1"><strong>Fecha Salida:</strong> {{ this.fechas?.fechaSalida | date: 'dd/MM/yyyy HH:mm'}}</p>
+                </div>
+              </div>
+            </div>
+            <!-- CLIENTE -->
+            <div class="row">
+              <div class="card p-0 my-1">
+                <div class="card-header text-white" style="background-color: #79b860">
+                  <h5 class="card-title">Cliente</h5>
+                </div>
+                <div class="card-body">
+                  <p class="card-text mb-1"><strong>Nombre:</strong> {{ this.cliente?.nombre }}</p>
+                  <p class="card-text mb-1"><strong>Apellidos:</strong> {{ this.cliente?.apellidos }}</p>
+                  <p class="card-text mb-1"><strong>DNI:</strong> {{ this.cliente?.dni }}</p>
+                  <p class="card-text mb-1"><strong>Email:</strong> {{ this.cliente?.email }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SERVICIOS Y HABITACION -->
+          <div class="col mx-2">
+            <!-- SERVICIOS -->
+            <div class="row">
+              <div class="card p-0 my-1">
+                <div class="card-header text-white d-flex" style="background-color: #79b860">
+                  <h5 class="card-title">Servicios contratados</h5>
+                </div>
+                <div *ngIf="this.serviciosContratados?.length === 0 else mostrarServicios" class="card-body">
+                  <p class="card-text mb-1">No hay servicios contratados</p>
+                </div>
+                <ng-template #mostrarServicios>
+                  <div class="card-body">
+                    <ul>
+                      <li class="card-text mb-1" *ngFor="let servicio of this.serviciosContratados"><b>{{ servicio.nombre }}</b> {{ servicio.precio }}€</li>
+                    </ul>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+            <!-- HABITACION -->
+            <div class="row">
+              <div class="card p-0 my-1">
+                <div class="card-header text-white" style="background-color: #79b860">
+                  <h5 class="card-title">Habitación</h5>
+                </div>
+                <div class="card-body">
+                  <p class="card-text mb-1"><strong>Nº Habitación:</strong> {{ this.habitacionSeleccionada?.numeroHabitacion }}</p>
+                  <p class="card-text mb-1"><strong>Tipo:</strong> <span class="badge bg-warning mx-1">{{ this.habitacionSeleccionada?.tipo }}</span></p>
+                  <p class="card-text mb-1"><strong>Precio por noche:</strong> {{ this.habitacionSeleccionada?.precioNoche }}€</p>
+                  <p class="card-text mb-1"><strong>Capacidad:</strong> {{ this.habitacionSeleccionada?.capacidad }} persona(s)</p>
+                  <p class="card-text mb-1"><strong>Descripción:</strong> {{ this.habitacionSeleccionada?.descripcion }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="modal-footer p-0">
+          <div class="card-body">
+            <p class="card-text mb-1"><strong>Importe Total:</strong> {{ this.importeTotal }}€</p>
+          </div>
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-toggle="modal" data-bs-target="#modalSelecHabitacion"
+                  (click)="cerrarModal()">Volver
+          </button>
+          <button type="button" class="btn text-white" style="background-color: #79b860" (click)="checkIn()">Check-in</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -2,7 +2,7 @@
   <app-header></app-header>
   <div class="flex-grow-1 body-scale">
     <div class="container-fluid">
-      <div class="row m-4 g-3">
+      <div class="row mx-4 my-2">
         <div class="col">
           <div class="knob-card">
             <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
@@ -85,10 +85,10 @@
                 <td>{{ reserva.cliente.nombre }} {{ reserva.cliente.apellidos }}</td>
                 <td>{{ reserva.cliente.dni }}</td>
                 <td class="text-center">{{ reserva.habitacion.numeroHabitacion }}</td>
-                <td>{{ reserva.fechaEntrada | date: 'MM/dd/yyyy' }}</td>
-                <td>{{ reserva.fechaSalida | date: 'MM/dd/yyyy' }}</td>
+                <td>{{ reserva.fechaEntrada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ reserva.fechaSalida | date:'dd/MM/yyyy HH:mm' }}</td>
                 <td class="text-center">{{ reserva.precioTotal | currency:'EUR':'symbol':'1.2-2' }}</td>
-                <td>{{ reserva.fechaReserva | date: 'MM/dd/yyyy' }}</td>
+                <td>{{ reserva.fechaReserva | date:'dd/MM/yyyy' }}</td>
 
                 <td [ngSwitch]="reserva.estadosReserva.nombre" class="text-center">
                   <i *ngSwitchCase="'Pendiente'" class="bi bi-circle-fill puntero" style="color: #0a97e8" (click)="showDialog(reserva)"></i>
