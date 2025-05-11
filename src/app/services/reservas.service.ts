@@ -42,4 +42,8 @@ export class ReservasService {
     return this.authTokenService.get(this.ruta+"/servicios/contratados?"+params);
   }
 
+  chechOut(reserva,metodoPago: string) :Observable<any>{
+    return this.authTokenService.post(this.ruta+"/checkout?metodoPago="+metodoPago, reserva);
+  }
+
 }

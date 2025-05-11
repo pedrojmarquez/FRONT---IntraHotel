@@ -36,6 +36,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { SeleccionHabitacionComponent } from './components/modals/seleccion-habitacion/seleccion-habitacion.component';
 import { ResumenComponent } from './components/modals/resumen/resumen.component';
 import {CalendarModule} from "primeng/calendar";
+import { CheckOutComponent } from './components/modals/check-out/check-out.component';
 
 registerLocaleData(localeEs, 'es');
 
@@ -51,7 +52,8 @@ registerLocaleData(localeEs, 'es');
     HabitacionesComponent,
     CheckInComponent,
     SeleccionHabitacionComponent,
-    ResumenComponent
+    ResumenComponent,
+    CheckOutComponent
   ],
   imports: [
     BrowserModule,
@@ -72,7 +74,8 @@ registerLocaleData(localeEs, 'es');
     ListboxModule,
     InputTextModule,
     TimelineModule,
-    CalendarModule
+    CalendarModule,
+
   ],
   providers: [
     AuthTokenService,

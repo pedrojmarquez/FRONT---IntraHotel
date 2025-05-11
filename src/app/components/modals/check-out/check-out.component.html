@@ -1,0 +1,36 @@
+<div #modalCheckout class="modal fade show body-scale" id="modalCheckout" tabindex="-1" role="dialog" aria-labelledby="modalCheckoutLabel">
+  <div class="modal-dialog modal-dialog-centered modal-md" role="document">
+    <div *ngIf="this.reservaSeleccionada" class="modal-content">
+      <form [formGroup]="checkOutForm " (ngSubmit)="checkOut()">
+
+        <!-- MODAL HEADER -->
+        <div class="modal-header p-3 text-white" style="background-color: #79b860">
+          <h5 class="modal-title" id="modalCheckoutLabel">Check-out</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- MODAL BODY -->
+        <div class="modal-body p-1">
+          <div class="card-body">
+            <p class="card-text mb-1"><strong>Importe Total:</strong> {{ this.reservaSeleccionada?.precioTotal }}€</p>
+          </div>
+
+          <div class="row my-5">
+            <div class="col">
+              <select [class.is-invalid]="validadorGenerico('metodoPago')" class="form-select form-control" id="metodoPago" formControlName="metodoPago">
+                <option value="" disabled>Seleccione...</option>
+                <option *ngFor="let metodoPago of this.metodosPago" [value]="metodoPago.nombre">{{metodoPago.nombre}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL FOOTER -->
+        <div class="modal-footer p-2">
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn text-white" style="background-color: #79b860">Check-out</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

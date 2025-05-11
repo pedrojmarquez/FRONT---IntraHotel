@@ -3,6 +3,8 @@ import {Reservas} from "../../models/reservas";
 import {ReservasService} from "../../services/reservas.service";
 import {MessageService} from "primeng/api";
 import {Subscription} from "rxjs";
+import Swal from 'sweetalert2';
+
 
 @Component({
   selector: 'app-reservas',
@@ -53,6 +55,21 @@ export class ReservasComponent implements OnInit , OnDestroy{
   ngOnInit() {
     this.subscription = this.reservasService.refrescarTabla$.subscribe(() => {
       this.cargarReservas();
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "success",
+        title: "Check-in realizado correctamente"
+      });
     });
   }
   ngOnDestroy() {
@@ -90,12 +107,20 @@ export class ReservasComponent implements OnInit , OnDestroy{
       next: (response) => {
         this.cargarReservas();
         this.visible = false;
-
-        this.messageService.add({
-          severity: 'success', // "success", "info", "warn", "error"
-          summary: 'Éxito',
-          detail: 'Los cambios han sido guardados',
-          life: 2000 // milisegundos
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Cambio de estado realizado correctamente"
         });
       },
       error: (error) => {

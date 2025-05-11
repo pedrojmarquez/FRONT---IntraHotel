@@ -6,21 +6,21 @@
         <div class="col">
           <div class="knob-card">
             <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
-            <div class="knob-title">Reservas</div>
+            <div class="knob-title">Reservas Totales</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
-            <div class="knob-title">Nº Habitaciones</div>
+            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8" format="percentage"></p-knob>
+            <div class="knob-title">Nº Habitaciones Ocupadas</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
             <p-knob [(ngModel)]="numConfirmadas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
-            <div class="knob-title">Confirmadas</div>
+            <div class="knob-title">Reservas Confirmadas</div>
           </div>
         </div>
 
@@ -28,7 +28,7 @@
           <div class="knob-card">
             <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8"
                     valueColor="SlateGray" rangeColor="MediumTurquoise"></p-knob>
-            <div class="knob-title">Pendientes</div>
+            <div class="knob-title">Reservas Pendientes</div>
           </div>
         </div>
       </div>
@@ -65,7 +65,6 @@
             <ng-template pTemplate="header">
               <tr>
                 <th> </th>
-                <th> </th>
                 <th>Nombre</th>
                 <th>DNI</th>
                 <th class="text-center">Nº Habitacion</th>
@@ -80,8 +79,14 @@
             <!-- Cuerpo -->
             <ng-template pTemplate="body" let-reserva>
               <tr>
-                <td><i class="pi pi-pencil" style="color: #0a97e8"></i></td>
-                <td><i class="pi pi-trash" style="color: #ff5151"></i></td>
+                <td>
+                  <i *ngIf="reserva.estadosReserva.nombre !== 'Finalizada' else finalizada" class="bi bi-file-earmark-arrow-down puntero mx-3" style="color: #8f8f8f"></i>
+                  <ng-template #finalizada>
+                    <i class="bi bi-file-earmark-arrow-down-fill puntero mx-3" style="color: #79b860"></i>
+                  </ng-template>
+                  <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8"></i>
+                  <i class="pi pi-trash  puntero mx-3" style="color: #ff5151"></i>
+                </td>
                 <td>{{ reserva.cliente.nombre }} {{ reserva.cliente.apellidos }}</td>
                 <td>{{ reserva.cliente.dni }}</td>
                 <td class="text-center">{{ reserva.habitacion.numeroHabitacion }}</td>
@@ -164,9 +169,14 @@
               <button class="btn mx-3 text-white" (click)="cancelarEstado()"
                       style="border-radius: 10px; background-color: #9c9999">Cancelar
               </button>
-              <button class="btn mx-1 text-white" (click)="cambiarEstadoReserva()"
+              <button *ngIf="this.estadoActual?.nombre === 'Finalizada' else finalizada" class="btn mx-1 text-white" (click)="cambiarEstadoReserva()"
                       style="border-radius: 10px ; background-color: #79b860">Guardar
               </button>
+              <ng-template #finalizada>
+                <button class="btn mx-1 text-white"
+                        style="border-radius: 10px ; background-color: #79b860" data-bs-toggle="modal" data-bs-target="#modalCheckout" (click)="cancelarEstado()">Finalizar
+                </button>
+              </ng-template>
             </p-footer>
           </p-dialog>
 
@@ -177,4 +187,5 @@
   <app-footer></app-footer>
   <p-toast></p-toast>
   <app-check-in></app-check-in>
+  <app-check-out [reservaSeleccionada]="reservaSeleccionada"></app-check-out>
 </div>
