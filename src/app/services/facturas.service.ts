@@ -15,4 +15,8 @@ export class FacturasService {
   getMetodosPago() :Observable<any>{
     return this.authTokenService.get(this.ruta+"/metodos_pago");
   }
+
+  descargarFactura(id) :Observable<any>{
+    return this.authTokenService.blob(this.ruta+"/"+id+"/descargar");
+  }
 }

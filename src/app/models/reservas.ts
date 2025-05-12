@@ -11,4 +11,5 @@ export interface Reservas {
   precioTotal?: number;
   estadosReserva?: EstadoReserva;
   fechaReserva?: number;
+  idFactura?: number;
 }

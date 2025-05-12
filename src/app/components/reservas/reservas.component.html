@@ -80,9 +80,9 @@
             <ng-template pTemplate="body" let-reserva>
               <tr>
                 <td>
-                  <i *ngIf="reserva.estadosReserva.nombre !== 'Finalizada' else finalizada" class="bi bi-file-earmark-arrow-down puntero mx-3" style="color: #8f8f8f"></i>
+                  <i *ngIf="reserva.estadosReserva.nombre !== 'Finalizada' else finalizada" class="bi bi-file-earmark-arrow-down mx-3" style="color: #8f8f8f"></i>
                   <ng-template #finalizada>
-                    <i class="bi bi-file-earmark-arrow-down-fill puntero mx-3" style="color: #79b860"></i>
+                    <i class="bi bi-file-earmark-arrow-down-fill puntero mx-3" style="color: #79b860" (click)="descargarFactura(reserva)"></i>
                   </ng-template>
                   <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8"></i>
                   <i class="pi pi-trash  puntero mx-3" style="color: #ff5151"></i>

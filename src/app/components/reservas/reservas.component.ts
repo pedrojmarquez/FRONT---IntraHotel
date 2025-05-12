@@ -4,6 +4,7 @@ import {ReservasService} from "../../services/reservas.service";
 import {MessageService} from "primeng/api";
 import {Subscription} from "rxjs";
 import Swal from 'sweetalert2';
+import {FacturasService} from "../../services/facturas.service";
 
 
 @Component({
@@ -33,7 +34,8 @@ export class ReservasComponent implements OnInit , OnDestroy{
 
 
   constructor(private reservasService: ReservasService,
-              private messageService: MessageService) {
+              private messageService: MessageService,
+              private facturasService: FacturasService) {
     this.cargarReservas();
     this.cargarEstadosReservas();
   }
@@ -136,6 +138,25 @@ export class ReservasComponent implements OnInit , OnDestroy{
     this.cargarReservas();
     this.visible = false;
 
+  }
+
+  descargarFactura(reserva) {
+    this.facturasService.descargarFactura(reserva.idReserva).subscribe({
+      next: (response) => {
+        const blob = new Blob([response], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `factura_${reserva.cliente.id}.pdf`;
+        a.click();
+
+        window.URL.revokeObjectURL(url); // limpia el objeto Blob
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
   }
 
 }
