@@ -27,6 +27,7 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
   @Input() fechas!: any;
   @Input() cliente!: Clientes;
   @Input() serviciosAdicionales!: any;
+  @Input() cantidades!: any;
   @Output() reservaEvent = new EventEmitter<any>();
   reserva: any;
   serviciosContratados: any;
@@ -86,11 +87,25 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
     if (this.habitacionSeleccionada && this.fechas && this.serviciosAdicionales) {
       const noches = this.calcularNoches(this.fechas.fechaEntrada, this.fechas.fechaSalida);
       console.log("noches: "+ noches);
+      this.cantidades.cantidadParking = noches;
 
       this.importeTotal  = this.habitacionSeleccionada.precioNoche * noches;
 
       for (const servicio of this.serviciosContratados) {
-        this.importeTotal += servicio.precio;
+        switch (servicio.nombre) {
+          case 'Desayuno':
+            this.importeTotal += this.cantidades.Desayuno * servicio.precio;
+            console.log("precio desayuno: "+ this.cantidades.Desayuno * servicio.precio);
+            break;
+          case 'SPA':
+            this.importeTotal += this.cantidades.SPA * servicio.precio;
+            console.log("precio spa: "+ this.cantidades.SPA * servicio.precio);
+            break;
+            case 'Parking':
+              this.importeTotal += servicio.precio * noches;
+              console.log("precio parking: "+ servicio.precio * noches);
+              break;
+        }
       }
       console.log("precio total: "+ this.importeTotal);
       return this.importeTotal;
@@ -117,8 +132,34 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
           this.reservasService.saveReserva(this.reserva).subscribe({
             next: (res2) => {
               console.log("Reserva realizada: "+ res2);
-              this.reservasService.emitirRefresco();
-              this.cerrarModal();
+              let reservaServicios = [];
+              for (const servicio of this.serviciosContratados) {
+                console.log("aaaa"+this.cantidades[servicio.nombre]);
+                reservaServicios.push({
+                  nombreServicio: servicio.nombre,
+                  reserva: {
+                    idReserva: res2.idReserva
+                  },
+                  servicio:{
+                    idServicio: servicio.idServicio
+                  },
+                  cantidad: this.cantidades[servicio.nombre],
+                  precio: servicio.precio
+
+                })
+              }
+
+              console.log(reservaServicios);
+              this.reservasService.saveReservaServicios(reservaServicios).subscribe({
+                next: (res3) => {
+                  console.log("Servicios contratados: "+ res3);
+                  this.reservasService.emitirRefresco();
+                  this.cerrarModal();
+                },
+                error: (err) => {
+                  console.log(err);
+                }
+              })
             },
             error: (err) => {
               console.log(err);
@@ -134,8 +175,9 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if(changes['serviciosAdicionales'] && changes['serviciosAdicionales'].currentValue){
+    if(changes['serviciosAdicionales'] && changes['serviciosAdicionales'].currentValue  && changes['cantidades'] && changes['cantidades'].currentValue) {
       this.obtenerDatosServiciosContratados();
+      console.log(this.cantidades);
     }
   }
 }

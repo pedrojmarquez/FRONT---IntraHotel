@@ -87,7 +87,11 @@
                 <ng-template #mostrarServicios>
                   <div class="card-body">
                     <ul>
-                      <li class="card-text mb-1" *ngFor="let servicio of this.serviciosContratados"><b>{{ servicio.nombre }}</b> {{ servicio.precio }}€</li>
+                      <li class="card-text mb-1" *ngFor="let servicio of this.serviciosContratados">
+                        <p *ngIf="servicio.nombre === 'Desayuno'"><b>{{ servicio.nombre }}</b> {{ servicio.precio }}€ x {{ cantidades.Desayuno }}</p>
+                        <p *ngIf="servicio.nombre === 'SPA'"><b>{{ servicio.nombre }}</b> {{ servicio.precio }}€ x {{ cantidades.SPA }}</p>
+                        <p *ngIf="servicio.nombre === 'Parking'"><b>{{ servicio.nombre }}</b> {{ servicio.precio }}€ x {{ this.calcularNoches(this.fechas.fechaEntrada, this.fechas.fechaSalida) }}</p>
+                      </li>
                     </ul>
                   </div>
                 </ng-template>

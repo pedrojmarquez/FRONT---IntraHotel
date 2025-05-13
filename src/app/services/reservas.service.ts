@@ -46,4 +46,8 @@ export class ReservasService {
     return this.authTokenService.post(this.ruta+"/checkout?metodoPago="+metodoPago, reserva);
   }
 
+  saveReservaServicios(reservaServicios: any[]) :Observable<any> {
+    return this.authTokenService.post(this.ruta + "/servicios-contratados/save", reservaServicios);
+  }
+
 }

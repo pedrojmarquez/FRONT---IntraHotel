@@ -124,35 +124,58 @@
                           <div [formGroupName]="'serviciosAdicionales'">
                             <div class="row">
                               <div class="col-3 form-check ">
-                                <label class="container form-check-label">
+                                <label class="container form-check-label " style="margin-left: 2px">
                                   <input class="form-check-input" type="checkbox" formControlName="Parking" id="Parking">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
                               <div class="col">
-                                <p class="mx-2">Parking</p>
+                                <p class="mx-3">Parking</p>
                               </div>
                             </div>
                             <div class="row">
-                              <div class="col-3 form-check">
-                                <label class="container form-check-label">
-                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA">
+                              <div class="col-3 form-check d-flex p-0" style="margin-left: 15px">
+                                <div *ngIf="this.selecHabitacionForm.get('serviciosAdicionales')?.get('SPA')?.value == false else funcionaSPA" class="d-flex">
+                                  <i class="bi bi-dash" style="color: #8f8f8f"></i>
+                                  <i class="bi bi-plus" style="color: #8f8f8f"></i>
+                                </div>
+                                <ng-template #funcionaSPA>
+                                  <i class="bi bi-dash puntero" style="color: #79b860" (click)="disminuirCantidad('spa')"></i>
+                                  <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('spa')"></i>
+                                </ng-template>
+                                <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
+                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA" (change)="selecHabitacionForm.get('cantidadDesayuno')?.setValue(1)">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
                               <div class="col">
-                                <p class="mx-2">SPA</p>
+                                <p *ngIf="this.selecHabitacionForm.get('serviciosAdicionales')?.get('SPA')?.value == true else noSPA" >SPA x{{this.cantidadSpa}}</p>
                               </div>
+                              <ng-template #noSPA>
+                                <p>SPA</p>
+                              </ng-template>
                             </div>
-                            <div class="row">
-                              <div class="col-3 form-check">
-                                <label class="container form-check-label">
-                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno">
+                            <div class="row ">
+                              <div class="col-3 form-check d-flex p-0 " style="margin-left: 15px">
+                                <div *ngIf="this.selecHabitacionForm.get('serviciosAdicionales')?.get('Desayuno')?.value == false else funciona" class="d-flex">
+                                  <i class="bi bi-dash" style="color: #8f8f8f"></i>
+                                  <i class="bi bi-plus" style="color: #8f8f8f"></i>
+                                </div>
+                                <ng-template #funciona>
+                                  <i class="bi bi-dash puntero" style="color: #79b860" (click)="disminuirCantidad('desayuno')"></i>
+                                  <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('desayuno')"></i>
+                                </ng-template>
+                                <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
+                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno" (change)="selecHabitacionForm.get('cantidadDesayuno')?.setValue(1)">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
                               <div class="col">
-                                <p class="mx-2">Desayuno buffet</p>
+                                <p *ngIf="this.selecHabitacionForm.get('serviciosAdicionales')?.get('Desayuno')?.value == true else noDesayuno" >Desayuno x{{this.cantidadDesayuno}}</p>
+                                <ng-template #noDesayuno>
+                                  <p >Desayuno</p>
+                                </ng-template>
+
                               </div>
                             </div>
                           </div>
@@ -211,4 +234,4 @@
     </div>
   </div>
 </div>
-<app-resumen [habitacionSeleccionada]="this.habitacionSeleccionada" [fechas]="this.fechas" [cliente]="this.cliente" [serviciosAdicionales]="this.serviciosAdicionales"></app-resumen>
+<app-resumen [habitacionSeleccionada]="this.habitacionSeleccionada" [fechas]="this.fechas" [cliente]="this.cliente" [serviciosAdicionales]="this.serviciosAdicionales" [cantidades]="this.cantidades"></app-resumen>

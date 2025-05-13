@@ -29,6 +29,13 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   tipo: string = null;
   capacidad: number = null;
   serviciosAdicionales: any;
+  cantidadSpa: number = 1;
+  cantidadDesayuno: number = 1;
+  cantidades: any={
+    SPA: 0,
+    Desayuno: 0,
+    Parking: 0
+  }
 
   constructor(private formBuilder: FormBuilder,
               private habitacionesService: HabitacionesService) {
@@ -78,7 +85,9 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
         Parking: [false],
         SPA: [false],
         Desayuno: [false]
-      })
+      }),
+      cantidadSpa: [0],
+      cantidadDesayuno: [0]
     });
   }
 
@@ -121,6 +130,13 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
         SPA: this.selecHabitacionForm.value.serviciosAdicionales.SPA,
         Desayuno: this.selecHabitacionForm.value.serviciosAdicionales.Desayuno
       }
+
+      this.cantidades = {
+        SPA: this.selecHabitacionForm.value.cantidadSpa,
+        Desayuno: this.selecHabitacionForm.value.cantidadDesayuno,
+        Parking:0
+      }
+
       console.log(this.fechas);
       console.log(this.habitacionSeleccionada);
       console.log(this.selecHabitacionForm.value);
@@ -134,5 +150,36 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   buscarDisponibilidad() {
     this.actualizarHabitacionesDisponibles();
     console.log("buscando Habitaciones")
+  }
+
+  disminuirCantidad(servicio: string) {
+    switch (servicio) {
+      case 'spa':
+        if(this.cantidadSpa > 0){
+          this.cantidadSpa--;
+          this.selecHabitacionForm.get('cantidadSpa')?.setValue(this.cantidadSpa);
+        }
+        break;
+      case 'desayuno':
+        if(this.cantidadDesayuno > 0){
+          this.cantidadDesayuno--;
+          this.selecHabitacionForm.get('cantidadDesayuno')?.setValue(this.cantidadDesayuno);
+        }
+        break;
+    }
+
+  }
+
+  aumentarCantidad(servicio: string) {
+    switch (servicio) {
+      case 'spa':
+        this.cantidadSpa++;
+        this.selecHabitacionForm.get('cantidadSpa')?.setValue(this.cantidadSpa);
+        break;
+      case 'desayuno':
+        this.cantidadDesayuno++;
+        this.selecHabitacionForm.get('cantidadDesayuno')?.setValue(this.cantidadDesayuno);
+        break;
+    }
   }
 }

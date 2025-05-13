@@ -169,7 +169,7 @@
               <button class="btn mx-3 text-white" (click)="cancelarEstado()"
                       style="border-radius: 10px; background-color: #9c9999">Cancelar
               </button>
-              <button *ngIf="this.estadoActual?.nombre === 'Finalizada' else finalizada" class="btn mx-1 text-white" (click)="cambiarEstadoReserva()"
+              <button *ngIf="this.estadoActual?.nombre !== 'Finalizada' else finalizada" class="btn mx-1 text-white" (click)="cambiarEstadoReserva()"
                       style="border-radius: 10px ; background-color: #79b860">Guardar
               </button>
               <ng-template #finalizada>
