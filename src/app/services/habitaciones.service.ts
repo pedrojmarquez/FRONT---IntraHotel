@@ -28,4 +28,24 @@ export class HabitacionesService {
     return this.authTokenService.get(`${this.ruta}/disponibles${params}`);
   }
 
+  getHabitacionesLimpieza(planta?: number) :Observable<any>{
+    if (planta) {
+      return this.authTokenService.get(`${this.ruta}/limpieza?planta=${planta}`);
+    }
+    return this.authTokenService.get(`${this.ruta}/limpieza`);
+  }
+
+  limpiarHabitaciones(habitaciones: any[]) :Observable<any>{
+    return this.authTokenService.post(`${this.ruta}/limpiar`, habitaciones);
+  }
+
+  crearIncidencia(idHabitacion: number, observaciones: string,imagenes) :Observable<any>{
+    let formData = new FormData();
+    formData.append('observaciones', observaciones);
+    for (let i = 0; i < imagenes.length; i++) {
+      formData.append('imagenes', imagenes[i]);
+    }
+    return this.authTokenService.postFile(`${this.ruta}/${idHabitacion}/incidencias`, formData);
+  }
+
 }

@@ -5,6 +5,7 @@ import {RecepcionComponent} from "./components/recepcion/recepcion.component";
 import {ReservasComponent} from "./components/reservas/reservas.component";
 import {ClientesComponent} from "./components/clientes/clientes.component";
 import {HabitacionesComponent} from "./components/habitaciones/habitaciones.component";
+import {LimpiezaComponent} from "./components/limpieza/limpieza.component";
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -13,6 +14,7 @@ const routes: Routes = [
   { path: 'reservas', component: ReservasComponent },
   { path: 'clientes', component: ClientesComponent },
   { path: 'habitaciones', component: HabitacionesComponent },
+  { path: 'limpieza', component: LimpiezaComponent },
   {path: '**', component: LoginComponent}
 
 ];

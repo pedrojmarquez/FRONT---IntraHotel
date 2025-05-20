@@ -37,6 +37,8 @@ import { SeleccionHabitacionComponent } from './components/modals/seleccion-habi
 import { ResumenComponent } from './components/modals/resumen/resumen.component';
 import {CalendarModule} from "primeng/calendar";
 import { CheckOutComponent } from './components/modals/check-out/check-out.component';
+import { LimpiezaComponent } from './components/limpieza/limpieza.component';
+import { IncidenciasComponent } from './components/modals/incidencias/incidencias.component';
 
 registerLocaleData(localeEs, 'es');
 
@@ -53,7 +55,9 @@ registerLocaleData(localeEs, 'es');
     CheckInComponent,
     SeleccionHabitacionComponent,
     ResumenComponent,
-    CheckOutComponent
+    CheckOutComponent,
+    LimpiezaComponent,
+    IncidenciasComponent
   ],
   imports: [
     BrowserModule,

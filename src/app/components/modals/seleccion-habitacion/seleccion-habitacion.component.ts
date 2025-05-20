@@ -171,6 +171,7 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   }
 
   aumentarCantidad(servicio: string) {
+    console.log("aaaaaaaaaaaaaaaaaa"+servicio);
     switch (servicio) {
       case 'spa':
         this.cantidadSpa++;

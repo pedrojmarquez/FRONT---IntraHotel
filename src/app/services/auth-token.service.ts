@@ -9,7 +9,7 @@ import {JwtHelperService} from "@auth0/angular-jwt";
 })
 export class AuthTokenService {
 
-  apiComunUrl = 'http://localhost:8081/hotel';
+  apiComunUrl = 'http://192.168.1.105:8081/hotel';
   private apiToken = '';
 
   private h = new HttpHeaders();

@@ -1,0 +1,50 @@
+<div #modalIncidencias class="modal fade" id="modalIncidencias" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div *ngIf="this.habitacionSeleccionada" class="modal-content">
+      <form [formGroup] ="incidenciasForm" (ngSubmit)="guardarIncidencia()">
+        <div class="modal-header p-2 text-white" style="background-color: #79b860">
+          <h5 class="modal-title" id="exampleModalLabel"><i class="bi bi-exclamation-triangle-fill me-2" style="color: #dcd75f"></i> Abrir incidencia</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-1">
+          <div class="row ">
+            <div class="col">
+              <div class="row my-2" style="margin-inline: 1px">
+                <div class="col">
+                  <!-- Botón personalizado para abrir el input -->
+                  <button type="button" (click)="fileInput.click()" class="btn text-white " style="background-color: #79b860">Añadir imágenes</button>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    capture="environment"
+                    (change)="onFilesSelected($event)"
+                    #fileInput
+                    style="display: none"
+                  />
+                </div>
+              </div>
+              <div class="row my-1" style="margin-inline: 1px">
+                <div class="col">
+                  <!-- Previsualización de imágenes -->
+                  <div *ngIf="previews.length > 0" class="previews">
+                    <img *ngFor="let img of previews" [src]="img" class="preview-img" />
+                  </div>
+                </div>
+              </div>
+              <div class="row my-2" style="margin-inline: 1px">
+                <div class="col">
+                  <textarea class="form-control" id="observaciones" rows="3" formControlName="observaciones" placeholder="Observaciones" ></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer p-1">
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn text-white" style="background-color: #79b860">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

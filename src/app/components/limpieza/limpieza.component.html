@@ -1,0 +1,116 @@
+<div class="d-flex flex-column min-vh-100">
+  <app-header></app-header>
+  <div class="flex-grow-1 body-scale">
+    <div class="container-fluid">
+
+      <!-- Nª de HABITACIONES PENDIENTES Y TAB DE PLANTAS -->
+      <div class="row my-2">
+
+        <div class="col-8 my-auto pt-3">
+          <p class="fs-6 fw-bold mb-2 ">
+            <i *ngIf="this.plantaSeleccionada > 0" class="pi pi-filter-slash mx-1 puntero" style="color: #79b860" (click)="this.cargarHabitacionesLimpieza()"></i>
+            <i *ngIf="this.plantaSeleccionada === 0" class="bi bi-funnel mx-1" style="color: #79b860"></i>
+            Filtrar por plantas:
+          </p>
+          <div class="radio-input" (change)="onPlantaChange($event)">
+            <label>
+              <input type="radio" id="value-1" name="value-radio" value="1" />
+              <span>1</span>
+            </label>
+            <label>
+              <input type="radio" id="value-2" name="value-radio" value="2" />
+              <span>2</span>
+            </label>
+            <label>
+              <input type="radio" id="value-3" name="value-radio" value="3" />
+              <span>3</span>
+            </label>
+            <label>
+              <input type="radio" id="value-4" name="value-radio" value="4" />
+              <span>4</span>
+            </label>
+            <label>
+              <input type="radio" id="value-5" name="value-radio" value="5" />
+              <span>5</span>
+            </label>
+            <span class="selection"></span>
+          </div>
+        </div>
+        <div class="col-4 text-center">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+          </div>
+        </div>
+      </div>
+
+      <hr class="mx-3" style="color: #79b860;border: 2px solid">
+
+
+      <!-- LISTADO DE HABITACIONES PENDIENTES scrolleable tactil para moviles -->
+      <div class="row">
+        <div class="col">
+          <!-- Lista de habitaciones -->
+          <div class="room-list overflow-auto px-2" style="max-height: 70vh;">
+
+            <!-- card de habitacion con estado Limpieza/Mantenimiento-->
+            <div *ngFor="let habitacion of habitaciones let i = index" class="card mb-2 shadow-sm" >
+              <div *ngIf="habitacion.estadoHabitacion.idEstadoHabitacion === 5" class="card-body d-flex justify-content-between align-items-center" style="border: 1px solid #ffe251" >
+                <div>
+                  <h6 class="mb-1">Hab. {{ habitacion.numeroHabitacion }}</h6>
+                  <small class="text-muted">{{ habitacion.tipo }}</small>
+                </div>
+
+                <!--BOTON DE INCIDENCIAS-->
+                <div class="d-flex align-items-center">
+                  <button type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#modalIncidencias" (click)="this.habitacionSeleccionada = habitacion">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                  </button>
+                </div>
+
+                <label class="switch">
+                  <input type="checkbox" (change)="cambiarEstadoHabitacion(habitacion, $event, i)">
+                  <span class="slider"></span>
+                  <span class="knob"></span>
+                </label>
+              </div>
+
+              <!-- card de habitacion con estado Limpieza -->
+              <div *ngIf="habitacion.estadoHabitacion.idEstadoHabitacion !== 5" class="card-body d-flex justify-content-between align-items-center" >
+                <div>
+                  <h6 class="mb-1">Hab. {{ habitacion.numeroHabitacion }}</h6>
+                  <small class="text-muted">{{ habitacion.tipo }}</small>
+                </div>
+
+
+                <!--BOTON DE INCIDENCIAS-->
+                <div class="d-flex align-items-center">
+                  <button type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#modalIncidencias" (click)="this.habitacionSeleccionada = habitacion">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                  </button>
+                </div>
+
+                <label class="switch">
+                  <input #check id="checkLimpiar" type="checkbox" (change)="cambiarEstadoHabitacion(habitacion, $event,i)">
+                  <span class="slider"></span>
+                  <span class="knob"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <button type="button" class="btn text-white" style="background-color: #79b860" (click)="limpiarHabitaciones()">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>
+
+
+<app-incidencias [habitacionSeleccionada]="habitacionSeleccionada" (incidenciacreada)="guardarIncidencia($event)"></app-incidencias>

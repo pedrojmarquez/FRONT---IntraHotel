@@ -132,6 +132,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
   }
   seleccionarEstado(estado: any) {
     this.reservaSeleccionada.estadosReserva = estado;
+    this.estadoActual = estado;
   }
 
   cancelarEstado() {
@@ -141,6 +142,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
   }
 
   descargarFactura(reserva) {
+    console.log(reserva);
     this.facturasService.descargarFactura(reserva.idReserva).subscribe({
       next: (response) => {
         const blob = new Blob([response], { type: 'application/pdf' });
@@ -148,7 +150,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
 
         const a = document.createElement('a');
         a.href = url;
-        a.download = `factura_${reserva.cliente.id}.pdf`;
+        a.download = `factura_${reserva.cliente.idCliente}_${reserva.cliente.nombre.replace(/ /g, '_')}.pdf`;
         a.click();
 
         window.URL.revokeObjectURL(url); // limpia el objeto Blob
