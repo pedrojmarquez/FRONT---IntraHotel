@@ -1,0 +1,393 @@
+/* From Uiverse.io by ozgeozkaraa01 */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.custom-radio {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.custom-radio input[type="radio"] {
+  display: none;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.radio-circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #79b860;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.radio-text {
+  font-size: 1rem;
+  color: #333;
+  transition: color 0.3s ease-in-out;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-label {
+  background-color: #79b860;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-label .radio-circle {
+  border-color: #fff;
+  background-color: #79b860;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-label .radio-text {
+  color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.radio-input input {
+  display: none;
+}
+
+.radio-input {
+  --container_width: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  width: var(--container_width);
+  overflow: hidden;
+  border: 1px solid lightgrey;
+
+}
+
+.radio-input label {
+  width: 100%;
+  padding: 6px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  font-weight: 600;
+  letter-spacing: -1px;
+  font-size: 14px;
+}
+
+.selection {
+  display: none;
+  position: absolute;
+  height: 100%;
+  width: calc(var(--container_width) / 5);
+  z-index: 0;
+  left: 0;
+  top: 0;
+  transition: 0.15s ease;
+}
+
+.radio-input label:has(input:checked) {
+  color: #ffffff;
+}
+
+.radio-input label:has(input:checked) ~ .selection {
+  background-color: #79b860;
+  display: inline-block;
+}
+
+.radio-input label:nth-child(1):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 0 / 5));
+}
+
+.radio-input label:nth-child(2):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 1 / 5));
+}
+
+.radio-input label:nth-child(3):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 2 / 5));
+}
+
+.radio-input label:nth-child(4):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 3 / 5));
+}
+.radio-input label:nth-child(5):has(input:checked) ~ .selection {
+  transform: translateX(calc(var(--container_width) * 4 / 5));
+}
+
+
+
+/* Dentro de tu componente.component.css */
+input[type="radio"].form-control {
+  all: unset;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* Oculta el estilo por defecto del radio */
+.radio-disponible {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #79b860;
+  border: 2px solid #79b860;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Cuando está seleccionado: solo borde verde, sin fondo */
+.radio-disponible:checked {
+  background-color: transparent;
+}
+
+/* Opcional: resaltar al enfocar con tabulación */
+.radio-disponible:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(121, 184, 96);
+}
+
+
+/* Oculta el estilo por defecto del radio */
+.radio-ocupado {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ff5151;
+  border: 2px solid #ff5151;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Cuando está seleccionado: solo borde verde, sin fondo */
+.radio-ocupado:checked {
+  background-color: transparent;
+}
+
+/* Opcional: resaltar al enfocar con tabulación */
+.radio-ocupado:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(255, 81, 81);
+}
+
+
+
+
+
+
+
+
+/* Oculta el estilo por defecto del radio */
+.radio-limpieza {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffa234;
+  border: 2px solid #ffa234;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Cuando está seleccionado: solo borde verde, sin fondo */
+.radio-limpieza:checked {
+  background-color: transparent;
+}
+
+/* Opcional: resaltar al enfocar con tabulación */
+.radio-limpieza:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(255, 162, 52);
+}
+
+
+
+
+
+
+/* Oculta el estilo por defecto del radio */
+.radio-mantenimiento {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffdc27;
+  border: 2px solid #ffdc27;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Cuando está seleccionado: solo borde verde, sin fondo */
+.radio-mantenimiento:checked {
+  background-color: transparent;
+}
+
+/* Opcional: resaltar al enfocar con tabulación */
+.radio-mantenimiento:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(255, 220, 39);
+}
+
+
+
+
+
+  /* Oculta el estilo por defecto del radio */
+.radio-linMan {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #9037df;
+  border: 2px solid #9037df;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Cuando está seleccionado: solo borde verde, sin fondo */
+.radio-linMan:checked {
+  background-color: transparent;
+}
+
+/* Opcional: resaltar al enfocar con tabulación */
+.radio-linMan:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(144, 55, 223);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.numero-habitacion {
+  user-select: none;
+}
+
+/* Colores según estado */
+.bg-disponible {
+  background-color: #28a745; /* Verde */
+}
+
+.bg-ocupada {
+  background-color: #dc3545; /* Rojo */
+}
+
+.bg-limpieza {
+  background-color: #fd7e14; /* Naranja */
+}
+
+.bg-mantenimiento {
+  background-color: #ffc107; /* Amarillo */
+  color: #212529; /* Texto oscuro para contraste */
+}
+
+.bg-limp-mant {
+  background: linear-gradient(45deg, #9037df, #9037df); /* mezcla naranja y amarillo */
+  color: #212529;
+}
+
+.bg-default {
+  background-color: #6c757d; /* Gris para estados desconocidos */
+}

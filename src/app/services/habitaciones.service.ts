@@ -48,4 +48,8 @@ export class HabitacionesService {
     return this.authTokenService.postFile(`${this.ruta}/${idHabitacion}/incidencias`, formData);
   }
 
+  buscadorHabitaciones(busqueda: any) :Observable<any>{
+    return this.authTokenService.post(`${this.ruta}/buscar`, busqueda);
+  }
+
 }

@@ -37,24 +37,28 @@ export class LoginComponent implements OnInit{
           this.authTokenService.setToken();
           this.authService.userData = this.authTokenService.getTokenData().rol[0].authority;
           this.rol = this.authTokenService.getTokenData().rol[0].authority;
-          switch (this.rol) {
-            case "recepcionista":
-              this.router.navigate(['/recepcion']);
-              break;
-            case "administrador":
-              this.router.navigate(['/recepcion']);
-              break;
-            case "limpieza":
-              this.router.navigate(['/limpieza']);
-              break;
-            default:
-              this.router.navigate(['/login']);
-              break;
-          }
+
           if (this.cookiesService.check('SSOPREVJWT')) {
-            if(this.authTokenService.getTokenData().rol[0].authority == "administrador"){
-              this.router.navigate(['/recepcion']);
+            switch (this.rol) {
+              case "recepcionista":
+                this.router.navigate(['/reservas']);
+                break;
+              case "administrador":
+                this.router.navigate(['/reservas']);
+                break;
+              case "limpieza":
+                this.router.navigate(['/limpieza']);
+                break;
+              case "mantenimiento":
+                this.router.navigate(['/mantenimiento']);
+                break;
+              default:
+                this.router.navigate(['/login']);
+                break;
             }
+            // if(this.authTokenService.getTokenData().rol[0].authority == "administrador"){
+            //   this.router.navigate(['/recepcion']);
+            // }
           }
         },
         error: (error) => {

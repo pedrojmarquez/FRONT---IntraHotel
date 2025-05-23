@@ -9,15 +9,16 @@
 
             <!-- Barra de búsqueda -->
             <ng-template pTemplate="caption">
-              <div class="p-input-icon-left">
+              <div class="p-input-icon-left mt-5">
                 <i class="pi pi-search"></i>
-                <input pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Buscar clientes..."/>
+                <input class="mx-3 barraBusqueda" pInputText type="text" (input)="onGlobalFilter($event)" placeholder="Buscar reservas..."/>
               </div>
             </ng-template>
 
             <!-- Cabecera -->
             <ng-template pTemplate="header">
               <tr>
+                <th class="text-center">Acciones</th>
                 <th>DNI</th>
                 <th>Nombres</th>
                 <th>Apellidos</th>
@@ -25,13 +26,16 @@
                 <th>Teléfono</th>
                 <th>Dirección</th>
                 <th>Fecha Registro</th>
-                <th>Acciones</th>
               </tr>
             </ng-template>
 
             <!-- Cuerpo -->
             <ng-template pTemplate="body" let-cliente>
               <tr>
+                <td class="text-center">
+                  <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8"></i>
+                  <i class="pi pi-trash  puntero mx-3" style="color: #ff5151"></i>
+                </td>
                 <td>{{ cliente.dni }}</td>
                 <td>{{ cliente.nombre }}</td>
                 <td>{{ cliente.apellidos }}</td>
@@ -39,12 +43,6 @@
                 <td>{{ cliente.telefono }}</td>
                 <td>{{ cliente.direccion }}</td>
                 <td>{{ cliente.fechaRegistro | date: 'dd/MM/yyyy' }}</td>
-                <td>
-                  <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-success p-mr-2"
-                          (click)="editarCliente(cliente)"></button>
-                  <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger"
-                          (click)="eliminarCliente(cliente)"></button>
-                </td>
               </tr>
             </ng-template>
 

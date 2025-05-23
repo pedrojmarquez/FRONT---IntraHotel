@@ -4,10 +4,182 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col">
+          <div class="row ">
+            <div class="col">
+              <form [formGroup]="buscadorHabitacionForm" (ngSubmit)="buscadorHabitacion()">
+                <fieldset class="border p-2 rounded my-3 mx-2" style="font-size: 1rem;border: 2px solid #79b860 !important" >
+                  <legend class="float-none w-auto px-2 " style="font-size: 1.2rem"><b>Filtros de busqueda</b></legend>
+                  <div class="row">
+                    <div class="col">
+                      <div class="row">
 
+
+                        <!-- Tipo de busqueda -->
+                        <div class="col-2" style="border-right: 4px solid #79b860">
+                          <div class="container mt-3" >
+                            <div class="custom-radio form-control-group">
+                              <input type="radio" id="radio-1" value="habitacion" formControlName="tipoBusqueda">
+                              <label class="radio-label" for="radio-1">
+                                <div class="radio-circle"></div>
+                                <span class="radio-text">Habitación</span>
+                              </label>
+                              <input type="radio" id="radio-2" value="cliente" formControlName="tipoBusqueda">
+                              <label class="radio-label" for="radio-2">
+                                <div class="radio-circle"></div>
+                                <span class="radio-text">Cliente</span>
+                              </label>
+                              <input type="radio" id="radio-3" value="reserva" formControlName="tipoBusqueda">
+                              <label class="radio-label" for="radio-3">
+                                <div class="radio-circle"></div>
+                                <span class="radio-text">Reserva</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-9 mx-5">
+
+                          <!-- Nº Habitación , Planta y Tipo Habitación -->
+
+                          <div class="row">
+                            <div class="col-2" style="margin-left: 60px">
+                              <div class="row">
+                                <div class=" mb-3">
+                                  <label for="numeroHabitacion" class="form-label mb-1">Nº de habitacion:</label>
+                                  <input type="number" class="form-control" id="numeroHabitacion" formControlName="numeroHabitacion">
+                                </div>
+                              </div>
+                              <div class="row">
+                                <div class="mb-3">
+                                  <label for="capacidad" class="form-label mb-1">Capacidad:</label>
+                                  <select class="form-select form-control" id="capacidad" formControlName="capacidad">
+                                    <option disabled value="">Seleccione...</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+
+
+
+
+                            <div class="col-2" style="margin-left: 130px">
+
+                                <label class="form-label mb-1">Planta:</label>
+                                <div class="radio-input form-control-group mb-3 radio-container">
+                                  <label>
+                                    <input class="form-control" type="radio" id="planta1"  value="1" formControlName="value-radio"/>
+                                    <span>1</span>
+                                  </label>
+                                  <label>
+                                    <input type="radio" id="planta2" value="2" formControlName="value-radio"/>
+                                    <span>2</span>
+                                  </label>
+                                  <label>
+                                    <input type="radio" id="planta3" value="3" formControlName="value-radio"/>
+                                    <span>3</span>
+                                  </label>
+                                  <label>
+                                    <input type="radio" id="planta4" value="4" formControlName="value-radio"/>
+                                    <span>4</span>
+                                  </label>
+                                  <label>
+                                    <input type="radio" id="planta5" value="5" formControlName="value-radio"/>
+                                    <span>5</span>
+                                  </label>
+                                  <span class="selection"></span>
+                                </div>
+
+                              <div class="row">
+                                <div class="mb-3">
+                                  <label for="tipo" class="form-label mb-1">Tipo:</label>
+                                  <select class="form-select form-control" id="tipo" formControlName="tipo">
+                                    <option disabled value="">Seleccione...</option>
+                                    <option value="Individual">Individual</option>
+                                    <option value="Doble">Doble</option>
+                                    <option value="Triple">Triple</option>
+                                    <option value="Suite">Suite</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+
+
+
+                            <div class="col d-flex justify-content-center">
+                              <div class="row">
+                                <label class="form-label mb-0">Estado:</label>
+                                <div class=" form-control-group">
+                                  <div class="form-check form-check">
+                                    <input #disponible class="form-check-input radio-disponible " formControlName="estado" type="radio" id="disponible" value="Disponible">
+                                    <label class="form-check-label" for="disponible">Disponible</label>
+                                  </div>
+                                  <div #ocupado class="form-check form-check">
+                                    <input class="form-check-input radio-ocupado " formControlName="estado" type="radio"  id="ocupada" value="Ocupada">
+                                    <label class="form-check-label" for="ocupada">Ocupada</label>
+                                  </div>
+                                  <div #limpieza class="form-check form-check">
+                                    <input class="form-check-input radio-limpieza " formControlName="estado" type="radio" id="limpieza" value="Limpieza">
+                                    <label class="form-check-label" for="limpieza">Limpieza</label>
+                                  </div>
+                                  <div #mantenimiento class="form-check form-check">
+                                    <input class="form-check-input radio-mantenimiento " formControlName="estado" type="radio" id="mantenimiento" value="Mantenimiento">
+                                    <label class="form-check-label" for="mantenimiento">Mantenimiento</label>
+                                  </div>
+                                  <div #limpiezaMantenimiento class="form-check form-check">
+                                    <input class="form-check-input radio-linMan " formControlName="estado" type="radio" id="linMan" value="Limpieza/Mantenimiento">
+                                    <label class="form-check-label" for="linMan">Limpieza/Mantenimiento</label>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+
+
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="row">
+                    <div class="col">
+                      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn text-white" style="background-color: #9c9999" (click)="limpiarFormulario()">Limpiar</button>
+                        <button type="submit" class="btn text-white" style="background-color: #79b860" ><i class="bi bi-search me-2"></i>Buscar</button>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+
+
+              <!-- Tarjetas de habitaciones -->
+              <div class="grid-cards">
+                <div
+                  *ngFor="let hab of habitacionesEncontradas"
+                  class="card"
+                  [ngClass]="getEstadoClass(hab.estadoHabitacion.nombre)"
+                >
+                  <div class="numero-habitacion">{{ hab?.numeroHabitacion }}</div>
+                </div>
+              </div>
+
+
+
+
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
   <app-footer></app-footer>
 </div>
+
+
+

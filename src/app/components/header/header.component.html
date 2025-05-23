@@ -16,16 +16,16 @@
       <!-- Menú principal (colapsado en móvil) -->
       <div class="collapse navbar-collapse order-3 w-100 mt-2 mt-lg-0" id="navbars">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/recepcion']" routerLinkActive="active">Recepción</a></li>
+<!--          <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/recepcion']" routerLinkActive="active">Recepción</a></li>-->
           <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/reservas']" routerLinkActive="active">Reservas</a></li>
           <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/clientes']" routerLinkActive="active">Clientes</a></li>
           <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/habitaciones']" routerLinkActive="active">Habitaciones</a></li>
           <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/limpieza']" routerLinkActive="active">Limpieza</a></li>
-          <li class="nav-item puntero"><a class="nav-link" (click)="cerrarSesion()"><i class="pi pi-sign-out"></i> Cerrar Sesión</a></li>
+          <li class="nav-item mx-2"><a class="nav-link" [routerLink]="['/mantenimiento']" routerLinkActive="active">Mantenimiento</a></li>
+
         </ul>
         <div class="d-flex align-items-center">
-          <a class="nav-link text-white"><i class="fas fa-question-circle"></i> Ayuda</a>
-        </div>
+          <a class="nav-link text-white puntero" (click)="cerrarSesion()"><i class="pi pi-sign-out"></i> Cerrar Sesión</a>        </div>
       </div>
 
     </div>

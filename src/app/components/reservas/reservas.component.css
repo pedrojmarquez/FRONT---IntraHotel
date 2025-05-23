@@ -216,3 +216,12 @@
   font-weight: bold;
 }
 
+
+
+
+.barraBusqueda:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+

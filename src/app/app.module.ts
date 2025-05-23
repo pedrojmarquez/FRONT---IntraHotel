@@ -39,6 +39,7 @@ import {CalendarModule} from "primeng/calendar";
 import { CheckOutComponent } from './components/modals/check-out/check-out.component';
 import { LimpiezaComponent } from './components/limpieza/limpieza.component';
 import { IncidenciasComponent } from './components/modals/incidencias/incidencias.component';
+import { MantenimientoComponent } from './components/mantenimiento/mantenimiento.component';
 
 registerLocaleData(localeEs, 'es');
 
@@ -57,7 +58,8 @@ registerLocaleData(localeEs, 'es');
     ResumenComponent,
     CheckOutComponent,
     LimpiezaComponent,
-    IncidenciasComponent
+    IncidenciasComponent,
+    MantenimientoComponent
   ],
   imports: [
     BrowserModule,

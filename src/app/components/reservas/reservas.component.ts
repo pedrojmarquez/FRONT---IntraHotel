@@ -105,7 +105,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
   }
 
   cambiarEstadoReserva() {
-    this.reservasService.updateReserva(this.reservaSeleccionada).subscribe({
+    this.reservasService.updateReservaEstado(this.reservaSeleccionada).subscribe({
       next: (response) => {
         this.cargarReservas();
         this.visible = false;

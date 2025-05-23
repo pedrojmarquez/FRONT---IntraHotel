@@ -31,6 +31,9 @@ export class ReservasService {
   updateReserva(reserva) :Observable<any>{
     return this.authTokenService.put(this.ruta+"/update", reserva);
   }
+  updateReservaEstado(reserva) :Observable<any>{
+    return this.authTokenService.put(this.ruta+"/updateEstado", reserva);
+  }
 
   saveReserva(reserva) :Observable<any>{
     return this.authTokenService.post(this.ruta+"/save", reserva);
