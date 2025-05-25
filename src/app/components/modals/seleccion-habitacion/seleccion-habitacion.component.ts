@@ -43,6 +43,7 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
     this.tiposHabitaciones = this.habitacionesService.tiposHabitaciones;
     this.crearFormulario();
 
+    console.log(this.fechaActual.toISOString().slice(0, 16))
     this.getHabitacionesDisponibles(this.fechaActual.toISOString().slice(0, 16), this.fechaMinSalida.toISOString().slice(0, 16), this.tipo, this.capacidad);
   }
 
@@ -105,8 +106,17 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   }
 
   private actualizarHabitacionesDisponibles(): void {
-    const fechaEntradaISO = this.selecHabitacionForm.value.fechaEntrada.toISOString().slice(0, 16);
-    const fechaSalidaISO = this.selecHabitacionForm.value.fechaSalida.toISOString().slice(0, 16);
+
+    const [dateStrS, timeStrS] = this.selecHabitacionForm.value.fechaSalida.toLocaleString('sv-SE').split(' ');
+    const [dateStrE, timeStrE] = this.selecHabitacionForm.value.fechaEntrada.toLocaleString('sv-SE').split(' ');
+
+
+    const fechaEntradaISO = `${dateStrE}T${timeStrE.slice(0, 5)}`;
+    const fechaSalidaISO = `${dateStrS}T${timeStrS.slice(0, 5)}`;
+
+    console.log(fechaEntradaISO);
+    console.log(fechaSalidaISO);
+
     this.tipo = this.selecHabitacionForm.value.tipoHabitacion;
     this.capacidad = this.selecHabitacionForm.value.capacidad;
     if (fechaEntradaISO && fechaSalidaISO) {
@@ -148,6 +158,8 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   }
 
   buscarDisponibilidad() {
+    this.fechaMinSalida.setDate(this.selecHabitacionForm.value.fechaEntrada.getDate() + 1);
+    this.selecHabitacionForm.get('fechaSalida')?.setValue(this.fechaMinSalida);
     this.actualizarHabitacionesDisponibles();
     console.log("buscando Habitaciones")
   }

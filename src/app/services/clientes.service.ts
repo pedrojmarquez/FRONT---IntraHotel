@@ -19,6 +19,13 @@ export class ClientesService {
   saveCliente(cliente) :Observable<any>{
     return this.authTokenService.post(this.ruta+"/save", cliente);
   }
+  getClientesReservaHabitacion(idHabitacion: number) :Observable<any>{
+    return this.authTokenService.get(`${this.ruta}/habitacion/${idHabitacion}`);
+  }
+
+  getCliente(id: number) :Observable<any>{
+    return this.authTokenService.get(`${this.ruta}/${id}`);
+  }
 
 
 }

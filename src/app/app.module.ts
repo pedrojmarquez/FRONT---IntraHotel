@@ -40,6 +40,8 @@ import { CheckOutComponent } from './components/modals/check-out/check-out.compo
 import { LimpiezaComponent } from './components/limpieza/limpieza.component';
 import { IncidenciasComponent } from './components/modals/incidencias/incidencias.component';
 import { MantenimientoComponent } from './components/mantenimiento/mantenimiento.component';
+import { FichaHabitacionComponent } from './components/ficha-habitacion/ficha-habitacion.component';
+import { FichaClienteComponent } from './components/ficha-cliente/ficha-cliente.component';
 
 registerLocaleData(localeEs, 'es');
 
@@ -59,7 +61,9 @@ registerLocaleData(localeEs, 'es');
     CheckOutComponent,
     LimpiezaComponent,
     IncidenciasComponent,
-    MantenimientoComponent
+    MantenimientoComponent,
+    FichaHabitacionComponent,
+    FichaClienteComponent
   ],
   imports: [
     BrowserModule,

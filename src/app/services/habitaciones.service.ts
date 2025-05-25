@@ -51,5 +51,8 @@ export class HabitacionesService {
   buscadorHabitaciones(busqueda: any) :Observable<any>{
     return this.authTokenService.post(`${this.ruta}/buscar`, busqueda);
   }
+  getHabitacionId(id: number) :Observable<any>{
+    return this.authTokenService.get(`${this.ruta}/${id}`);
+  }
 
 }

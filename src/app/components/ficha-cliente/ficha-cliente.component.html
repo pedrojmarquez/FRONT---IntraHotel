@@ -1,0 +1,119 @@
+<!-- Footer con botón Volver -->
+<div class="d-flex align-items-center px-4 pt-2 pb-2" style="background-color: #79b860">
+  <div>
+    <p class="text-white m-0 fw-bold fs-4"><i class="bi bi-person-fill me-2"></i>Ficha del cliente</p>
+  </div>
+
+  <div class="ms-auto">
+    <button class="btn btn-outline-light" (click)="volver()">
+      <i class="bi bi-arrow-left-circle me-2"></i>Volver
+    </button>
+  </div>
+</div>
+
+<!-- Cuerpo de la ficha -->
+<div class="container-fluid mt-3 body-scale">
+  <div class="row">
+
+    <!-- Columna izquierda: Información principal -->
+    <div class="col-md-4">
+      <!-- redondo: Foto de perfil -->
+      <!-- Card: Imagen de perfil -->
+      <div class="card mb-3 text-center p-3" style="border-radius: 1rem;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);">
+        <img src="/assets/img/perfil.webp"
+             class="rounded-circle mx-auto shadow"
+             alt="Foto de perfil"
+             style="width: 180px; height: 180px; object-fit: cover; border: 4px solid #79b860;">
+        <div class="card-body">
+          <h5 class="card-title mb-0 fw-bold">{{ cliente?.nombre }} {{ cliente?.apellidos }}</h5>
+          <p class="text-muted mt-1">{{ cliente?.email }}</p>
+
+
+          <!-- Card: Información Personal -->
+          <div class="card mb-3 shadow" style="border-radius: 1rem;">
+            <div class="card-header text-white fw-bold" style="background-color: #79b860">
+              <i class="bi bi-person-badge-fill me-2"></i>Datos personales
+            </div>
+            <div class="card-body">
+              <p><b>DNI:</b> {{ cliente?.dni }}</p>
+              <p><b>Nombre:</b> {{ cliente?.nombre }}</p>
+              <p><b>Apellidos:</b> {{ cliente?.apellidos }}</p>
+              <p><b>Teléfono:</b> {{ cliente?.telefono }}</p>
+              <p><b>Email:</b> {{ cliente?.email }}</p>
+            </div>
+          </div>
+
+
+
+          <!-- Card: Dirección (si tienes) -->
+          <div class="card shadow" style="border-radius: 1rem;">
+            <div class="card-header text-white fw-bold" style="background-color: #79b860">
+              <i class="bi bi-geo-alt-fill me-2"></i>Dirección
+            </div>
+            <div class="card-body">
+              <p>{{ cliente?.direccion || 'No especificada' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+
+
+
+    <!-- Columna derecha: Historial o Acciones -->
+    <div class="col-md-8 d-flex flex-column">
+
+      <!-- Card: Acciones -->
+      <div class="card mb-3" style="border-radius: 1rem; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);" >
+        <div class="card-header bg-light fw-bold">
+          <i class="bi bi-tools me-2"></i>Acciones
+        </div>
+        <div class="card-body">
+          <button class="btn btn-outline-primary me-2"><i class="bi bi-pencil-square me-1"></i>Editar cliente</button>
+          <button class="btn btn-outline-danger"><i class="bi bi-trash-fill me-1"></i>Eliminar cliente</button>
+        </div>
+      </div>
+
+      <!-- Card: Últimas reservas -->
+      <div class=" mb-3" style="margin-top: 25%">
+        <p class=" fs-5 m-0 mx-2 "><i class="bi bi-calendar-check-fill me-2"></i>Historial de reservas:</p>
+        <p-table *ngIf="reservas && reservas.length > 0" [value]="reservas" [rows]="3" class="mi-tabla-sombra">
+          <ng-template pTemplate="header">
+            <tr>
+              <th>Habitación</th>
+              <th>Entrada</th>
+              <th>Salida</th>
+              <th>Estado</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-r>
+            <tr>
+              <td>{{ r.habitacion.numeroHabitacion }}</td>
+              <td>{{ r.fechaEntrada | date:'dd/MM/yyyy' }}</td>
+              <td>{{ r.fechaSalida | date:'dd/MM/yyyy' }}</td>
+              <td>
+                  <span class="badge"
+                        [ngClass]="{
+                          'bg-warning text-dark': r.estadosReserva.nombre === 'Pendiente',
+                          'bg-success': r.estadosReserva.nombre === 'Confirmada',
+                          'bg-danger': r.estadosReserva.nombre === 'Cancelada',
+                          'bg-secondary': r.estadosReserva.nombre === 'Finalizada'
+                        }">
+                    {{ r.estadosReserva.nombre }}
+                  </span>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+
+
+
+
+    </div>
+
+  </div>
+</div>

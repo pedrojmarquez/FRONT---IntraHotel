@@ -113,13 +113,20 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
   }
 
   checkIn() {
+
+    const [dateStrS, timeStrS] = this.fechas.fechaSalida.toLocaleString('sv-SE').split(' ');
+    const [dateStrE, timeStrE] = this.fechas.fechaEntrada.toLocaleString('sv-SE').split(' ');
+
+
+    const fechaEntradaISO = `${dateStrE}T${timeStrE.slice(0, 5)}`;
+    const fechaSalidaISO = `${dateStrS}T${timeStrS.slice(0, 5)}`;
     if(this.habitacionSeleccionada && this.fechas && this.cliente){
       this.clientesService.saveCliente(this.cliente).subscribe({
         next: (res1) => {
           console.log("Cliente guardado: "+ res1);
           this.reserva = {
-            fechaEntrada: this.fechas.fechaEntrada.toISOString().slice(0, 16),
-            fechaSalida: this.fechas.fechaSalida.toISOString().slice(0, 16),
+            fechaEntrada: fechaEntradaISO,
+            fechaSalida: fechaSalidaISO,
             fechaReserva: new Date(),
             precioTotal: this.calcularPrecioTotal(),
             cliente: res1,

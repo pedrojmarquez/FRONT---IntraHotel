@@ -6,7 +6,7 @@
         <div class="col">
           <div class="row ">
             <div class="col">
-              <form [formGroup]="buscadorHabitacionForm" (ngSubmit)="buscadorHabitacion()">
+              <form [formGroup]="buscadorHabitacionForm" (ngSubmit)="buscadorHabitacion()" autocomplete="off">
                 <fieldset class="border p-2 rounded my-3 mx-2" style="font-size: 1rem;border: 2px solid #79b860 !important" >
                   <legend class="float-none w-auto px-2 " style="font-size: 1.2rem"><b>Filtros de busqueda</b></legend>
                   <div class="row">
@@ -37,7 +37,8 @@
                           </div>
                         </div>
 
-                        <div class="col-9 mx-5">
+                        <!-- filtros habitacion-->
+                        <div *ngIf="this.buscadorHabitacionForm.get('tipoBusqueda')?.value === 'habitacion'" class="col-9 mx-5">
 
                           <!-- Nº Habitación , Planta y Tipo Habitación -->
 
@@ -140,8 +141,73 @@
                         </div>
 
 
+                        <!--filtros cliente-->
+                        <div *ngIf="this.buscadorHabitacionForm.get('tipoBusqueda')?.value === 'cliente'" class="col-9 mx-5">
+                          <div class="row">
+                            <div class="col-4 mx-4">
+                              <label for="apellidos" class="form-label mb-1">Apellidos:</label>
+                              <input type="text" class="form-control" id="apellidos" formControlName="apellidos">
+                            </div>
+                            <div class="col-4 mx-4">
+                              <label for="nombre" class="form-label mb-1">Nombre:</label>
+                              <input type="text" class="form-control" id="nombre" formControlName="nombre">
+                            </div>
 
-                      </div>
+                          </div>
+                          <div class="row mt-3">
+                            <div class="col-4 mx-4">
+                              <label for="telefono" class="form-label mb-1">Teléfono:</label>
+                              <input type="text" class="form-control" id="telefono" formControlName="telefono">
+                            </div>
+                            <div class="col-4 mx-4">
+                              <label for="dni" class="form-label mb-1">DNI:</label>
+                              <input type="text" class="form-control" id="dni" formControlName="dni">
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <!--filtros reservas-->
+                        <div *ngIf="this.buscadorHabitacionForm.get('tipoBusqueda')?.value === 'reserva'" class="col-9 mx-5">
+                          <div class="row">
+                            <div class="col-4 mx-4">
+                              <div class="mb-3">
+                                <label for="fechaEntrada" class="form-label ">Fecha de entrada:</label>
+                                <p-calendar (onSelect)="ajustarMinDate()" id="fechaEntrada"  formControlName="fechaEntrada" [minDate]="fechaActual" [showIcon]="true" dateFormat="dd/mm/yy" placeholder="Fecha de entrada"></p-calendar>
+                              </div>
+                            </div>
+                            <div class="col-4 mx-4">
+                              <div class="mb-3">
+                                <label for="fechaSalida" class="form-label">Fecha de salida:</label>
+                                <p-calendar id="fechaSalida" formControlName="fechaSalida" [minDate]="this.fechaMinSalida" [showIcon]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                              </div>
+                            </div>
+                          </div>
+
+
+                          <div class="row">
+                            <div class="col-4 mx-4">
+                              <div class="mb-3">
+                                <label for="fechaReserva" class="form-label">Fecha de reserva:</label>
+                                <p-calendar id="fechaReserva" formControlName="fechaReserva" [showIcon]="true" dateFormat="dd/mm/yy" placeholder="Fecha de reserva"></p-calendar>
+                              </div>
+                            </div>
+                            <div class="col-4 mx-4">
+                              <label for="estadoReserva" class="form-label mb-2 mt-1">Estado:</label>
+                              <select class="form-select form-control" id="estadoReserva" formControlName="estadoReserva">
+                                <option value="" disabled>Seleccione...</option>
+                                <option value="1">Pendiente</option>
+                                <option value="2">Confirmada</option>
+                                <option value="3">Cancelada</option>
+                                <option value="4">Finalizada</option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+
+
+
+                        </div>
                     </div>
 
                   </div>
@@ -164,6 +230,7 @@
                   *ngFor="let hab of habitacionesEncontradas"
                   class="card"
                   [ngClass]="getEstadoClass(hab.estadoHabitacion.nombre)"
+                  (click)="verHabitacion(hab.idHabitacion)"
                 >
                   <div class="numero-habitacion">{{ hab?.numeroHabitacion }}</div>
                 </div>

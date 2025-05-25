@@ -53,4 +53,12 @@ export class ReservasService {
     return this.authTokenService.post(this.ruta + "/servicios-contratados/save", reservaServicios);
   }
 
+  getReservasByHabitacion(idHabitacion: number): Observable<any> {
+    return this.authTokenService.get(`${this.ruta}/habitacion/${idHabitacion}`);
+  }
+
+  getReservasByCliente(idCliente: number): Observable<any> {
+    return this.authTokenService.get(`${this.ruta}/cliente/${idCliente}`);
+  }
+
 }
