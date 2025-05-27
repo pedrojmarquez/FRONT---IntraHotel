@@ -42,6 +42,8 @@ import { IncidenciasComponent } from './components/modals/incidencias/incidencia
 import { MantenimientoComponent } from './components/mantenimiento/mantenimiento.component';
 import { FichaHabitacionComponent } from './components/ficha-habitacion/ficha-habitacion.component';
 import { FichaClienteComponent } from './components/ficha-cliente/ficha-cliente.component';
+import { ConfirmacionComponent } from './components/modals/confirmacion/confirmacion.component';
+import { EditarReservaComponent } from './components/modals/editar-reserva/editar-reserva.component';
 
 registerLocaleData(localeEs, 'es');
 
@@ -63,7 +65,9 @@ registerLocaleData(localeEs, 'es');
     IncidenciasComponent,
     MantenimientoComponent,
     FichaHabitacionComponent,
-    FichaClienteComponent
+    FichaClienteComponent,
+    ConfirmacionComponent,
+    EditarReservaComponent
   ],
   imports: [
     BrowserModule,

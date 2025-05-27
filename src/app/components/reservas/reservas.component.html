@@ -84,8 +84,7 @@
                   <ng-template #finalizada>
                     <i class="bi bi-file-earmark-arrow-down-fill puntero mx-3" style="color: #79b860" (click)="descargarFactura(reserva)"></i>
                   </ng-template>
-                  <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8"></i>
-                  <i class="pi pi-trash  puntero mx-3" style="color: #ff5151"></i>
+                  <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8" (click)="this.reservaSeleccionada = reserva" data-bs-toggle="modal" data-bs-target="#modalEditarReserva"></i>
                 </td>
                 <td>{{ reserva.cliente.nombre }} {{ reserva.cliente.apellidos }}</td>
                 <td>{{ reserva.cliente.dni }}</td>
@@ -188,4 +187,5 @@
   <p-toast></p-toast>
   <app-check-in></app-check-in>
   <app-check-out [reservaSeleccionada]="reservaSeleccionada"></app-check-out>
+  <app-editar-reserva [reservaSeleccionada]="reservaSeleccionada"></app-editar-reserva>
 </div>

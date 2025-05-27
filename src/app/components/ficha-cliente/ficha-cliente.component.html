@@ -17,7 +17,8 @@
 
     <!-- Columna izquierda: Información principal -->
     <div class="col-md-4">
-      <!-- redondo: Foto de perfil -->
+
+
       <!-- Card: Imagen de perfil -->
       <div class="card mb-3 text-center p-3" style="border-radius: 1rem;box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);">
         <img src="/assets/img/perfil.webp"
@@ -29,31 +30,88 @@
           <p class="text-muted mt-1">{{ cliente?.email }}</p>
 
 
-          <!-- Card: Información Personal -->
-          <div class="card mb-3 shadow" style="border-radius: 1rem;">
-            <div class="card-header text-white fw-bold" style="background-color: #79b860">
-              <i class="bi bi-person-badge-fill me-2"></i>Datos personales
-            </div>
-            <div class="card-body">
-              <p><b>DNI:</b> {{ cliente?.dni }}</p>
-              <p><b>Nombre:</b> {{ cliente?.nombre }}</p>
-              <p><b>Apellidos:</b> {{ cliente?.apellidos }}</p>
-              <p><b>Teléfono:</b> {{ cliente?.telefono }}</p>
-              <p><b>Email:</b> {{ cliente?.email }}</p>
-            </div>
+          <div *ngIf="editar else noeditar">
+            <form #formCliente="ngForm">
+              <!-- Card: Información Personal -->
+              <div class="card mb-3 shadow" style="border-radius: 1rem;">
+                <div class="card-header text-white fw-bold" style="background-color: #79b860">
+                  <i class="bi bi-person-badge-fill me-2"></i>Datos personales
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-4">
+                      <p class="fw-bold mb-2 mt-2 text-end">DNI:</p>
+                      <p class="fw-bold text-end">Nombre:</p>
+                      <p class="fw-bold text-end">Apellidos:</p>
+                      <p class="fw-bold text-end">Teléfono:</p>
+                      <p class="fw-bold text-end">Email:</p>
+                    </div>
+                    <div class="col-8">
+                      <input type="text" #dni="ngModel" name="dni" class="form-control" [ngClass]="{'is-invalid': dni.invalid && dni.touched}" [(ngModel)]="clienteModificado.dni" required pattern="^[0-9]{8}[A-Za-z]$">
+                      <input type="text" #nombre="ngModel" name="nombre" class="form-control" [ngClass]="{'is-invalid': nombre.invalid && nombre.touched}" [(ngModel)]="clienteModificado.nombre" required>
+                      <input type="text" #apellidos="ngModel" name="apellidos" class="form-control" [ngClass]="{'is-invalid': apellidos.invalid && apellidos.touched}" [(ngModel)]="clienteModificado.apellidos" required>
+                      <input type="text" #telefono="ngModel" name="telefono" class="form-control" [ngClass]="{'is-invalid': telefono.invalid && telefono.touched}" [(ngModel)]="clienteModificado.telefono" required>
+                      <input type="email" #email="ngModel" name="email" class="form-control" [ngClass]="{'is-invalid': email.invalid && email.touched}" [(ngModel)]="clienteModificado.email" required email>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card: Dirección (si tienes) -->
+              <div class="card shadow" style="border-radius: 1rem;">
+                <div class="card-header text-white fw-bold" style="background-color: #79b860">
+                  <i class="bi bi-geo-alt-fill me-2"></i>Dirección
+                </div>
+                <div class="card-body">
+                  <textarea class="form-control" name="direccion" #direccion="ngModel" [ngClass]="{'is-invalid': direccion.invalid && direccion.touched}"  rows="1" [(ngModel)]="clienteModificado.direccion" ></textarea>
+                </div>
+              </div>
+            </form>
+
           </div>
 
+          <ng-template #noeditar>
+            <!-- Card: Información Personal -->
+            <div class="card mb-3 shadow" style="border-radius: 1rem;">
+              <div class="card-header text-white fw-bold" style="background-color: #79b860">
+                <i class="bi bi-person-badge-fill me-2"></i>Datos personales
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-4">
+                    <p class="fw-bold mb-3 text-end">DNI:</p>
+                    <p class="fw-bold text-end">Nombre:</p>
+                    <p class="fw-bold text-end">Apellidos:</p>
+                    <p class="fw-bold text-end">Teléfono:</p>
+                    <p class="fw-bold text-end">Email:</p>
+                  </div>
+                  <div class="col-8">
+                    <p class="text-start">{{ cliente?.dni }}</p>
+                    <p class="text-start">{{ cliente?.nombre }}</p>
+                    <p class="text-start">{{ cliente?.apellidos }}</p>
+                    <p class="text-start">{{ cliente?.telefono }}</p>
+                    <p class="text-start">{{ cliente?.email }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
 
 
-          <!-- Card: Dirección (si tienes) -->
-          <div class="card shadow" style="border-radius: 1rem;">
-            <div class="card-header text-white fw-bold" style="background-color: #79b860">
-              <i class="bi bi-geo-alt-fill me-2"></i>Dirección
+
+            <!-- Card: Dirección (si tienes) -->
+            <div class="card shadow" style="border-radius: 1rem;">
+              <div class="card-header text-white fw-bold" style="background-color: #79b860">
+                <i class="bi bi-geo-alt-fill me-2"></i>Dirección
+              </div>
+              <div class="card-body">
+                <p>{{ cliente?.direccion || 'No especificada' }}</p>
+              </div>
             </div>
-            <div class="card-body">
-              <p>{{ cliente?.direccion || 'No especificada' }}</p>
-            </div>
-          </div>
+
+          </ng-template>
+
+
+
         </div>
       </div>
 
@@ -71,11 +129,22 @@
         <div class="card-header bg-light fw-bold">
           <i class="bi bi-tools me-2"></i>Acciones
         </div>
-        <div class="card-body">
-          <button class="btn btn-outline-primary me-2"><i class="bi bi-pencil-square me-1"></i>Editar cliente</button>
-          <button class="btn btn-outline-danger"><i class="bi bi-trash-fill me-1"></i>Eliminar cliente</button>
+
+        <div *ngIf="!editar else editando" class="card-body">
+          <button class="btn btn-outline-primary me-2" (click)="editar = !editar"><i class="bi bi-pencil-square me-1"></i>Editar cliente</button>
+          <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalConfirmacion"><i class="bi bi-trash-fill me-1"></i>Eliminar cliente</button>
         </div>
+
+        <ng-template #editando>
+          <div class="card-body">
+            <button class="btn btn-outline-success me-2" (click)="modificarCliente()"><i class="bi bi-check-circle me-1"></i>Guardar cambios</button>
+            <button class="btn btn-outline-danger" (click)="cancelarEdicion()"><i class="bi bi-x-circle me-1"></i>Cancelar</button>
+          </div>
+        </ng-template>
       </div>
+
+
+
 
       <!-- Card: Últimas reservas -->
       <div class=" mb-3" style="margin-top: 25%">
@@ -116,4 +185,5 @@
     </div>
 
   </div>
+  <app-confirmacion [cliente]="cliente" [idHabitacion]="idHabitacion"></app-confirmacion>
 </div>

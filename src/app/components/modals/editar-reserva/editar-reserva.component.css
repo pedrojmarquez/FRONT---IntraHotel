@@ -1,0 +1,5 @@
+::ng-deep .mi-calendar .p-inputtext:disabled {
+  background-color: #e0e0e0 !important; /* Color de fondo gris */
+  color: #999 !important; /* Color de texto gris */
+  cursor: not-allowed !important; /* Cursor deshabilitado */
+}

@@ -27,5 +27,15 @@ export class ClientesService {
     return this.authTokenService.get(`${this.ruta}/${id}`);
   }
 
+  updateCliente(cliente: Clientes) :Observable<any>{
+    return this.authTokenService.put(this.ruta+"/update", cliente);
+  }
+  deleteCliente(cliente: Clientes) :Observable<any>{
+    return this.authTokenService.put(this.ruta+"/delete", cliente);
+  }
+  getClienteByDni(dni: string) :Observable<any>{
+    return this.authTokenService.get(`${this.ruta}/dni/${dni}`);
+  }
+
 
 }

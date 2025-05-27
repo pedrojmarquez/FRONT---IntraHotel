@@ -55,9 +55,18 @@
               <div class="card mb-5" style="background-color: #f6f6f6">
                 <div class="card-body">
 
-
                   <!-- NOMBRE APELLIDOS  DNI -->
                   <div class="row">
+                    <div class="col">
+                      <label for="dni" class="form-label">DNI</label>
+                      <div class="input-group mb-3">
+                        <span class="input-group-text" id="basic-addon4">
+                          <i class="bi bi-file-earmark-person-fill" style="color: #ffffff"></i>
+                        </span>
+                        <input (change)="comprobarExistenciaDni($event)" [class.is-invalid]="validadorGenerico('dni')" type="text" id="dni" class="form-control"  formControlName="dni" placeholder="DNI" aria-label="DNI" aria-describedby="basic-addon4">
+                      </div>
+                    </div>
+
                     <div class="col">
                       <div class="mb-3">
                         <label for="nombre" class="form-label">Nombre</label>
@@ -68,15 +77,6 @@
                       <div class="mb-3">
                         <label for="apellidos" class="form-label">Apellidos</label>
                         <input type="text" class="form-control" id="apellidos" formControlName="apellidos" placeholder="Apellidos" [class.is-invalid]="validadorGenerico('apellidos')">
-                      </div>
-                    </div>
-                    <div class="col">
-                      <label for="dni" class="form-label">DNI</label>
-                      <div class="input-group mb-3">
-                        <span class="input-group-text" id="basic-addon4">
-                          <i class="bi bi-file-earmark-person-fill" style="color: #ffffff"></i>
-                        </span>
-                        <input [class.is-invalid]="validadorGenerico('dni')" type="text" id="dni" class="form-control"  formControlName="dni" placeholder="DNI" aria-label="DNI" aria-describedby="basic-addon4">
                       </div>
                     </div>
                   </div>
@@ -129,7 +129,10 @@
 
         <!-- MODAL FOOTER -->
         <div class="modal-footer p-2">
-          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal">Cancelar</button>
+          <div *ngIf="this.existente == true" class="col text-start">
+            <div class="badge text-white fs-4" style="background-color: #79b860">Cliente existente</div>
+          </div>
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal" (click)="resetearModal()">Cancelar</button>
 
           <button *ngIf="this.checkInForm.valid else novalido" type="submit" class="btn text-white " style="background-color: #79b860" data-bs-toggle="modal" data-bs-target="#modalSelecHabitacion">Siguiente</button>
 

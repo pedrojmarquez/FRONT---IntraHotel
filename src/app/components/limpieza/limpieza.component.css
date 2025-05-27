@@ -183,3 +183,78 @@
 .switch input:checked ~ .knob {
   transform: translateX(27px) translateY(-50%);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.limpieza-diaria {
+  margin-left: 20px;
+  padding: 1px 5px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 0;
+  background-color: #79b860;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  font-size: 20px;
+  transition: all 0.5s ease;
+  color: #ffffff;
+}
+
+.limpieza-diaria:hover {
+  background-color: #79b860;
+  color: #ffffff;
+  box-shadow: #79b860 0px 7px 29px 0px;
+}
+
+.limpieza-diaria:active {
+  background-color: #79b860;
+  color: #ffffff;
+  box-shadow: #79b860 0px 0px 0px 0px;
+  transform: translateY(10px);
+  transition: 100ms;
+}
+
+
+.no-diaria {
+  padding: 1px 5px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 0;
+  background-color: #ff5151;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  font-size: 20px;
+  transition: all 0.5s ease;
+  color: #ffffff;
+}
+
+.no-diaria:hover {
+  background-color: #ff5151;
+  color: #ffffff;
+  box-shadow: #ff5151 0px 7px 29px 0px;
+}
+
+.no-diaria:active {
+  background-color: #ff5151;
+  color: #ffffff;
+  box-shadow: #ff5151 0px 0px 0px 0px;
+  transform: translateY(10px);
+  transition: 100ms;
+}
+

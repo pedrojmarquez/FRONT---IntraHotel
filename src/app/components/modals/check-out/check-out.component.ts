@@ -18,6 +18,7 @@ export class CheckOutComponent implements OnInit,AfterViewInit{
   @Input() reservaSeleccionada!: any;
   checkOutForm: FormGroup;
   metodosPago: MetodoPago[] = [];
+  loading = false;
 
   constructor(private reservasService: ReservasService,
               private formBuilder: FormBuilder,
@@ -39,8 +40,10 @@ export class CheckOutComponent implements OnInit,AfterViewInit{
 
 
   checkOut() {
+    this.loading = true;
     this.reservasService.chechOut(this.reservaSeleccionada, this.checkOutForm.get('metodoPago')?.value).subscribe({
       next: (response) => {
+        this.loading = false;
         this.reservasService.emitirRefresco();
         this.modal.hide();
         const Toast = Swal.mixin({

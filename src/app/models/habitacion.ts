@@ -1,4 +1,5 @@
 import {EstadoHabitacion} from "./estado-habitacion";
+import {Empleado} from "./empleado";
 
 export interface Habitacion {
   idHabitacion?: number;
@@ -8,4 +9,8 @@ export interface Habitacion {
   descripcion?: string;
   capacidad?: number;
   estadoHabitacion?: EstadoHabitacion;
+  limpiadoPor?: Empleado;
+  limpiado?: Date;
+  mantenidoPor?: Empleado;
+  mantenido?: Date;
 }

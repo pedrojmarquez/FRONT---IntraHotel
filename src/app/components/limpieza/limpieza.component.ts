@@ -147,4 +147,62 @@ export class LimpiezaComponent implements  OnInit ,AfterViewInit{
     });
 
   }
+
+  guardarLogLimpiezaDiaria(habitacion: any, limpiado: number) {
+    let logLimpiezaDiaria = {
+      idHabitacion: habitacion.idHabitacion,
+      limpiado: limpiado
+    }
+
+    this.habitacionesService.saveLogLimpiezaDiaria(logLimpiezaDiaria,habitacion.idHabitacion).subscribe({
+      next: (response) => {
+
+        if(response.limpiado === 1){
+          this.cargarHabitacionesLimpiezaPorPlanta(this.plantaSeleccionada);
+          console.log("Log guardado");
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            }
+          });
+          Toast.fire({
+            icon: "success",
+            title: "Habitacion marcada como limpia"
+          });
+        }else{
+          this.cargarHabitacionesLimpiezaPorPlanta(this.plantaSeleccionada);
+          console.log("Log guardado");
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            }
+          });
+          Toast.fire({
+            icon: "success",
+            title: "Habitacion marcada como NO limpia"
+          });
+        }
+
+
+
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+
+
+  }
 }

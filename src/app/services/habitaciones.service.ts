@@ -55,4 +55,8 @@ export class HabitacionesService {
     return this.authTokenService.get(`${this.ruta}/${id}`);
   }
 
+  saveLogLimpiezaDiaria(logLimpiezaDiaria, idHabitacion) :Observable<any>{
+    return this.authTokenService.post(`${this.ruta}/limpieza-diaria/${idHabitacion}`, logLimpiezaDiaria);
+  }
+
 }

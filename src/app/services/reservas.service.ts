@@ -61,4 +61,12 @@ export class ReservasService {
     return this.authTokenService.get(`${this.ruta}/cliente/${idCliente}`);
   }
 
+  getFechaMaximaAmpliacion(ihHabitacion: number,fechaSalidaActual:Date): Observable<any> {
+    return this.authTokenService.get(`${this.ruta}/habitaciones/${ihHabitacion}/fechaMaximaAmpliacion?fechaSalidaActual=`+fechaSalidaActual);
+  }
+
+  getServiciosReserva(idReserva: number): Observable<any> {
+    return this.authTokenService.get(`${this.ruta}/${idReserva}/servicios`);
+  }
+
 }

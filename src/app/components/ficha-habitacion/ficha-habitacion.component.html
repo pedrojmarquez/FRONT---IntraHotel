@@ -48,19 +48,34 @@
         </div>
       </div>
 
-      <!-- Card: Tipo de habitación -->
+      <!-- Card: Ultimo mantenimiento -->
       <div class="card mb-1" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
         <div class="card-header"><i class="bi bi-wrench-adjustable me-2"></i>Último mantenimiento:</div>
         <div class="card-body" >
-          {{ habitacion?.tipo || 'No definido' }}
+          <div class="row">
+            <div class="col">
+              {{ habitacion?.mantenidoPor?.nombre }} {{ habitacion?.mantenidoPor?.apellidos }}
+
+            </div>
+            <div class="col">
+              {{ habitacion?.mantenido | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Card: Precio -->
+      <!-- Card: Ultima limpieza -->
       <div class="card mb-1" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
         <div class="card-header"><i class="bi bi-droplet-fill me-2"></i>Última limpieza:</div>
         <div class="card-body" >
-          {{ habitacion?.precioNoche | currency:'EUR' }}
+          <div class="row">
+            <div class="col">
+              {{ habitacion?.limpiadoPor?.nombre }} {{ habitacion?.limpiadoPor?.apellidos }}
+            </div>
+            <div class="col">
+              {{ habitacion?.limpiado | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -70,7 +85,7 @@
     </div>
 
     <!-- Columna derecha (vacía por ahora) -->
-    <div class="col-md-8 d-flex flex-column" style="margin-top: 240px">
+    <div class="col-md-8 d-flex flex-column" style="margin-top: 100px">
       <div class="mt-auto mb-1">
         <p class=" fs-5 m-0 mx-2 "><i class="bi bi-calendar-check-fill me-2"></i>Historial de reservas:</p>
         <p-table #dt [value]="reservas" [rows]="5" class="mi-tabla-sombra " >

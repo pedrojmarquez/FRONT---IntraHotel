@@ -1,0 +1,175 @@
+<div #modalEditarReserva class="modal fade" id="modalEditarReserva" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div *ngIf="this.reservaSeleccionada" class="modal-content">
+      <form [formGroup]="editarReservaForm" (ngSubmit)="editarReserva()">
+        <div class="modal-header p-3 text-white" style="background-color: #79b860">
+          <h5 class="modal-title" id="exampleModalLabel">Editar Reserva</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3">
+          <!-- FORMULARIO -->
+          <div class="row">
+            <div class="col">
+              <div class="card" style="background-color: #f6f6f6">
+                <div class="card-body">
+
+                  <!-- FECHAS -->
+                  <div class="row">
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="fechaEntrada" class="form-label ">Fecha de entrada</label>
+                        <p-calendar class="mi-calendar" id="fechaEntrada"  formControlName="fechaEntrada" [minDate]="this.fechaEntrada" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de entrada"></p-calendar>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="mb-3">
+                        <label for="fechaSalida" class="form-label">Fecha de salida</label>
+                        <p-calendar *ngIf="fechaMaximaAmpliacion < this.fechaSalida else ampliacionAjustada"  id="fechaSalida"  formControlName="fechaSalida" [minDate]="this.fechaMinSalida" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                        <ng-template #ampliacionAjustada>
+                          <p-calendar   id="fechaSalidaAjustada"  formControlName="fechaSalida" [minDate]="this.fechaSalida" [maxDate]="this.fechaMaximaAmpliacion" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <!-- INFO DE LA FECHA MAXIMA DE AMPLIACION -->
+                  <div class="row">
+                    <div class="col">
+                      <div class="card shadow-sm" style="background-color: #ffffff; border-left: 5px solid #79b860;">
+                        <div class="card-body">
+                          <div class="row">
+                            <div class="col">
+                              <p *ngIf="this.fechaMaximaAmpliacion>this.fechaActual else noProximaResrvas" class="m-0">La fecha máxima de ampliación es: <b class="fs-5 mx-2"> {{this.fechaMaximaAmpliacion | date: 'dd/MM/yyyy'}}</b></p>
+                              <ng-template #noProximaResrvas>
+                                <p class="m-0">No existen proximas reservas</p>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <hr class="mx-3" style="color: #79b860;border: 2px solid" >
+
+                  <!-- HABITACIONES DISPONIBLES y INFORMACION DE HABITACION -->
+                  <div class="row">
+                    <div class="col-4">
+
+
+                      <!-- SERVICIOS ADICIONALES -->
+                      <div class="row mx-2">
+                        <fieldset class="form-group border p-2 rounded" style="font-size: 0.9rem">
+                          <legend class="float-none w-auto px-2 " style="font-size: 1rem">Servicios adicionales</legend>
+
+                          <div *ngIf="serviciosAdicionales" [formGroupName]="'serviciosAdicionales'">
+                            <div class="row">
+                              <div class="col-3 form-check ">
+                                <label class="container form-check-label " style="margin-left: 2px">
+                                  <input class="form-check-input" type="checkbox" formControlName="Parking" id="Parking">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p class="mx-3">Parking</p>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-3 form-check d-flex p-0" style="margin-left: 15px">
+                                <div *ngIf="this.editarReservaForm.get('serviciosAdicionales')?.get('SPA')?.value == false else funcionaSPA" class="d-flex">
+                                  <i class="bi bi-dash" style="color: #8f8f8f"></i>
+                                  <i class="bi bi-plus" style="color: #8f8f8f"></i>
+                                </div>
+                                <ng-template #funcionaSPA>
+                                  <i class="bi bi-dash puntero" style="color: #79b860" (click)="disminuirCantidad('spa')"></i>
+                                  <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('spa')"></i>
+                                </ng-template>
+                                <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
+                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA" (change)="editarReservaForm.get('cantidadSpa')?.setValue(1)">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p *ngIf="this.editarReservaForm.get('serviciosAdicionales')?.get('SPA')?.value == true else noSPA" >SPA x{{this.editarReservaForm.get('cantidadSpa')?.value}}</p>
+                              </div>
+                              <ng-template #noSPA>
+                                <p>SPA</p>
+                              </ng-template>
+                            </div>
+                            <div class="row ">
+                              <div class="col-3 form-check d-flex p-0 " style="margin-left: 15px">
+                                <div *ngIf="this.editarReservaForm.get('serviciosAdicionales')?.get('Desayuno')?.value == false else funciona" class="d-flex">
+                                  <i class="bi bi-dash" style="color: #8f8f8f"></i>
+                                  <i class="bi bi-plus" style="color: #8f8f8f"></i>
+                                </div>
+                                <ng-template #funciona>
+                                  <i class="bi bi-dash puntero" style="color: #79b860" (click)="disminuirCantidad('desayuno')"></i>
+                                  <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('desayuno')"></i>
+                                </ng-template>
+                                <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
+                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno" (change)="editarReservaForm.get('cantidadDesayuno')?.setValue(1)">
+                                  <div class="checkmark"></div>
+                                </label>
+                              </div>
+                              <div class="col">
+                                <p *ngIf="this.editarReservaForm.get('serviciosAdicionales')?.get('Desayuno')?.value == true else noDesayuno" >Desayuno x{{this.editarReservaForm.get('cantidadDesayuno')?.value}}</p>
+                                <ng-template #noDesayuno>
+                                  <p >Desayuno</p>
+                                </ng-template>
+
+                              </div>
+                            </div>
+                          </div>
+
+                        </fieldset>
+                      </div>
+
+
+                    </div>
+
+
+                    <div class="col ">
+                      <div *ngIf="this.habitacionSeleccionada">
+                        <div class="card shadow-sm mt-2" style="background-color: #ffffff; border-left: 5px solid #79b860;">
+                          <div class="card-body">
+                            <h5 class="card-title mb-3">
+                              Habitación {{ habitacionSeleccionada?.numeroHabitacion }} - <span class="badge bg-warning mx-1">{{ habitacionSeleccionada?.tipo }}</span>
+                            </h5>
+                            <p class="card-text mb-1"><strong>Precio por noche:</strong> {{ habitacionSeleccionada?.precioNoche }}€</p>
+                            <p class="card-text mb-1"><strong>Capacidad:</strong> {{ habitacionSeleccionada?.capacidad }} persona(s)</p>
+                            <p class="card-text mb-1"><strong>Descripción:</strong> {{ habitacionSeleccionada?.descripcion }}</p>
+                            <p class="card-text mb-0">
+                              <strong>Estado:</strong>
+                              <span [ngClass]="{
+                                'text-success': habitacionSeleccionada?.estadoHabitacion?.nombre === 'Disponible',
+                                'text-danger': habitacionSeleccionada?.estadoHabitacion?.nombre !== 'Disponible'
+                              }">
+                                {{ habitacionSeleccionada?.estadoHabitacion?.nombre }}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer p-2">
+          <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal" (click)="cerrarModal()">Cerrar</button>
+          <button type="submit" class="btn text-white" style="background-color: #79b860">Editar</button>
+        </div>
+      </form>
+
+
+    </div>
+  </div>
+</div>

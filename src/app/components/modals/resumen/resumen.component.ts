@@ -32,6 +32,8 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
   reserva: any;
   serviciosContratados: any;
   importeTotal: number;
+  clienteID: number;
+  existente: boolean = false;
 
   constructor(private reservasService: ReservasService,
               private clientesService: ClientesService) {
@@ -121,15 +123,21 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
     const fechaEntradaISO = `${dateStrE}T${timeStrE.slice(0, 5)}`;
     const fechaSalidaISO = `${dateStrS}T${timeStrS.slice(0, 5)}`;
     if(this.habitacionSeleccionada && this.fechas && this.cliente){
-      this.clientesService.saveCliente(this.cliente).subscribe({
-        next: (res1) => {
-          console.log("Cliente guardado: "+ res1);
+
+
+      //comprovamos que si el cliente existe en la base de datos
+      this.clientesService.getClienteByDni(this.cliente.dni).subscribe({
+        next: (res) => {
+          console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+          console.log(res);
+          this.cliente = res;
+          this.clienteID = res.idCliente;
           this.reserva = {
             fechaEntrada: fechaEntradaISO,
             fechaSalida: fechaSalidaISO,
             fechaReserva: new Date(),
             precioTotal: this.calcularPrecioTotal(),
-            cliente: res1,
+            cliente: this.cliente,
             habitacion: this.habitacionSeleccionada,
             estadosReserva: {
               idEstadoReserva: 1,
@@ -152,10 +160,8 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
                   },
                   cantidad: this.cantidades[servicio.nombre],
                   precio: servicio.precio
-
                 })
               }
-
               console.log(reservaServicios);
               this.reservasService.saveReservaServicios(reservaServicios).subscribe({
                 next: (res3) => {
@@ -173,11 +179,68 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
             }
           })
         },
-        error: (err) => {
-          console.log(err);
+        error: (error) => {
+
+          //si no existe lo creamos
+          console.log("No existe");
+          this.clientesService.saveCliente(this.cliente).subscribe({
+            next: (res1) => {
+              console.log("Cliente guardado: "+ res1);
+              this.reserva = {
+                fechaEntrada: fechaEntradaISO,
+                fechaSalida: fechaSalidaISO,
+                fechaReserva: new Date(),
+                precioTotal: this.calcularPrecioTotal(),
+                cliente: res1,
+                habitacion: this.habitacionSeleccionada,
+                estadosReserva: {
+                  idEstadoReserva: 1,
+                }
+              }
+              console.log(this.reserva);
+              this.reservasService.saveReserva(this.reserva).subscribe({
+                next: (res2) => {
+                  console.log("Reserva realizada: "+ res2);
+                  let reservaServicios = [];
+                  for (const servicio of this.serviciosContratados) {
+                    console.log("aaaa"+this.cantidades[servicio.nombre]);
+                    reservaServicios.push({
+                      nombreServicio: servicio.nombre,
+                      reserva: {
+                        idReserva: res2.idReserva
+                      },
+                      servicio:{
+                        idServicio: servicio.idServicio
+                      },
+                      cantidad: this.cantidades[servicio.nombre],
+                      precio: servicio.precio
+
+                    })
+                  }
+
+                  console.log(reservaServicios);
+                  this.reservasService.saveReservaServicios(reservaServicios).subscribe({
+                    next: (res3) => {
+                      console.log("Servicios contratados: "+ res3);
+                      this.reservasService.emitirRefresco();
+                      this.cerrarModal();
+                    },
+                    error: (err) => {
+                      console.log(err);
+                    }
+                  })
+                },
+                error: (err) => {
+                  console.log(err);
+                }
+              })
+            },
+            error: (err) => {
+              console.log(err);
+            }
+          })
         }
       })
-
     }
   }
 
