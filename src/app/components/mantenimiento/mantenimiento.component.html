@@ -3,7 +3,109 @@
   <div class="flex-grow-1 body-scale">
     <div class="container-fluid">
 
+      <!-- Nª de HABITACIONES PENDIENTES Y TAB DE PLANTAS -->
+      <div class="row my-2">
+
+        <div class="col-8 my-auto pt-3">
+          <p class="fs-6 fw-bold mb-2 ">
+            <i *ngIf="this.plantaSeleccionada > 0" class="pi pi-filter-slash mx-1 puntero" style="color: #ffc107" (click)="this.cargarHabitacionesMantenimiento()"></i>
+            <i *ngIf="this.plantaSeleccionada === 0" class="bi bi-funnel mx-1" style="color: #ffc107"></i>
+            Filtrar por plantas:
+          </p>
+          <div class="radio-input" (change)="onPlantaChange($event)">
+            <label>
+              <input type="radio" id="value-1" name="value-radio" value="1" />
+              <span>1</span>
+            </label>
+            <label>
+              <input type="radio" id="value-2" name="value-radio" value="2" />
+              <span>2</span>
+            </label>
+            <label>
+              <input type="radio" id="value-3" name="value-radio" value="3" />
+              <span>3</span>
+            </label>
+            <label>
+              <input type="radio" id="value-4" name="value-radio" value="4" />
+              <span>4</span>
+            </label>
+            <label>
+              <input type="radio" id="value-5" name="value-radio" value="5" />
+              <span>5</span>
+            </label>
+            <span class="selection"></span>
+          </div>
+        </div>
+        <div class="col-4 text-center">
+          <div class="knob-card">
+            <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+          </div>
+        </div>
+      </div>
+
+      <hr class="mx-3" style="color: #ffc107;border: 2px solid">
+
+
+      <!-- LISTADO DE HABITACIONES PENDIENTES scrolleable tactil para moviles -->
+      <div class="row">
+        <div class="col">
+          <!-- Lista de habitaciones -->
+          <div class="room-list overflow-auto px-2" style="max-height: 70vh;">
+
+            <!-- card de habitacion con estado mantenimiento-->
+            <div *ngFor="let habitacion of habitaciones let i = index" class="card mb-2 shadow-sm" >
+
+              <!--Card de mantenimiento-->
+              <div class="card-body" style="border: 1px solid #ffc107" >
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <h6 class="mb-1">Hab. {{ habitacion.numeroHabitacion }}</h6>
+                    <small class="text-muted">{{ habitacion.tipo }}</small>
+                  </div>
+
+                  <!-- Mostrar imágenes asociadas -->
+                  <div class="imagenes-incidencias" *ngIf="imagenesPorHabitacion[habitacion.idHabitacion]?.length > 0">
+                    <p class="text-muted">({{ imagenesPorHabitacion[habitacion.idHabitacion]?.length }}) <i class="bi bi-images" (click)="toggleImagenes(habitacion.idHabitacion)"></i></p>
+                  </div>
+
+                  <div>
+                    <button class="mantenimiento" data-bs-toggle="modal" data-bs-target="#modalMantenimiento" (click)="selccionarHabitacionMantenimiento(habitacion,imagenesPorHabitacion[habitacion.idHabitacion][0]?.incidencia?.idIncidencia)"><i class="bi bi-check-circle-fill" style=""></i></button>
+                  </div>
+                </div>
+
+
+
+                <div *ngIf="habitacionIdSeleccionada === habitacion.idHabitacion">
+                  <hr class="mx-3" style="color: #ffc107;border: 2px solid">
+
+                  <p><strong>Descripción:</strong> {{ imagenesPorHabitacion[habitacion.idHabitacion][0]?.incidencia?.descripcion || 'Sin descripción' }}</p>
+
+                  <div class="d-flex flex-wrap gap-2">
+                    <img *ngFor="let img of imagenesPorHabitacion[habitacion.idHabitacion]" class="preview-img" [src]="img.rutaImagen" alt="Imagen incidencia" />
+                  </div>
+                </div>
+
+              </div>
+
+
+              <div class="card-footer">
+                <div class="d-flex justify-content-between align-items-center">
+                  <small class="text-muted">Planta {{ habitacion.planta }}</small>
+                  <small class="text-muted">Hab. {{ habitacion.numeroHabitacion }}</small>
+                  <small class="text-muted">Tipo {{ habitacion.tipo }}</small>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
   <app-footer></app-footer>
+  <app-modal-mantenimiento [habitacionSeleccionada]="this.habitacionSeleccionada" [idIncidencia]="this.idIncidenciaSeleccionada" (mantenimientoRealizado)="onMantenimientoRealizado($event)"></app-modal-mantenimiento>
 </div>
+
+

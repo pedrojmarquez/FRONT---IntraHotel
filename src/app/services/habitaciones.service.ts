@@ -48,6 +48,15 @@ export class HabitacionesService {
     return this.authTokenService.postFile(`${this.ruta}/${idHabitacion}/incidencias`, formData);
   }
 
+  hacerMantenimiento(idHabitacion: number, observaciones: string,imagenes,idIncidencia: number) :Observable<any>{
+    let formData = new FormData();
+    formData.append('observaciones', observaciones);
+    for (let i = 0; i < imagenes.length; i++) {
+      formData.append('imagenes', imagenes[i]);
+    }
+    return this.authTokenService.postFile(`${this.ruta}/${idHabitacion}/mantenimiento/${idIncidencia}`, formData);
+  }
+
   buscadorHabitaciones(busqueda: any) :Observable<any>{
     return this.authTokenService.post(`${this.ruta}/buscar`, busqueda);
   }
@@ -59,4 +68,19 @@ export class HabitacionesService {
     return this.authTokenService.post(`${this.ruta}/limpieza-diaria/${idHabitacion}`, logLimpiezaDiaria);
   }
 
+  getHabitacionesMantenimiento(planta?: number) :Observable<any>{
+    if (planta) {
+      return this.authTokenService.get(`${this.ruta}/mantenimiento?planta=${planta}`);
+    }
+    return this.authTokenService.get(`${this.ruta}/mantenimiento`);
+  }
+
+  getImagenesIncidencias(idHabitacion: number) :Observable<any>{
+    return this.authTokenService.get(`${this.ruta}/${idHabitacion}/imagenes-incidencias`);
+  }
+
+  getUltimoLimpiadorDiario(idHabitacion: number): Observable<any> {
+    return this.authTokenService.get(`${this.ruta}/limpieza-diaria/${idHabitacion}/limpiado-por`);
+
+  }
 }

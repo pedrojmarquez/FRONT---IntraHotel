@@ -14,7 +14,7 @@ import { FooterComponent } from './components/footer/footer.component';
 
 import {RouterModule} from "@angular/router";
 
-import {CommonModule, DatePipe} from "@angular/common";
+import {CommonModule, DatePipe, NgOptimizedImage} from "@angular/common";
 import {TableModule} from "primeng/table";
 import {ButtonModule} from "primeng/button";
 import { ReservasComponent } from './components/reservas/reservas.component';
@@ -44,6 +44,7 @@ import { FichaHabitacionComponent } from './components/ficha-habitacion/ficha-ha
 import { FichaClienteComponent } from './components/ficha-cliente/ficha-cliente.component';
 import { ConfirmacionComponent } from './components/modals/confirmacion/confirmacion.component';
 import { EditarReservaComponent } from './components/modals/editar-reserva/editar-reserva.component';
+import {ModalMantenimientoComponent} from "./components/modals/mantenimiento/modal-mantenimiento.component";
 
 registerLocaleData(localeEs, 'es');
 
@@ -67,7 +68,8 @@ registerLocaleData(localeEs, 'es');
     FichaHabitacionComponent,
     FichaClienteComponent,
     ConfirmacionComponent,
-    EditarReservaComponent
+    EditarReservaComponent,
+    ModalMantenimientoComponent
   ],
   imports: [
     BrowserModule,
@@ -89,6 +91,7 @@ registerLocaleData(localeEs, 'es');
     InputTextModule,
     TimelineModule,
     CalendarModule,
+    NgOptimizedImage,
 
   ],
   providers: [

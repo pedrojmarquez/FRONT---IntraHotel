@@ -17,7 +17,9 @@ export class FichaHabitacionComponent implements OnInit , OnDestroy{
   habitacion: Habitacion;
   reservas: Reservas[];
   clientes: Clientes[];
+  limpiadorDiario: any;
   popStateListener: any;
+  fechaLimpiezaDiaria: Date;
 
 
   constructor(private route: ActivatedRoute,
@@ -38,6 +40,7 @@ export class FichaHabitacionComponent implements OnInit , OnDestroy{
       // Aquí se vuelve a mostrar la vista por history.back()
       this.cargarDatos(); // Vuelves a cargar los datos
     };
+    console.log(this.habitacion);
     window.addEventListener('popstate', this.popStateListener);
   }
 
@@ -89,6 +92,20 @@ export class FichaHabitacionComponent implements OnInit , OnDestroy{
     }
   }
 
+  cargarLimpiadorDiario(){
+    this.habitacionesService.getUltimoLimpiadorDiario(this.habitacion.idHabitacion).subscribe({
+      next: (response) => {
+        this.limpiadorDiario = response.nombre;
+        console.log(this.limpiadorDiario);
+
+        this.fechaLimpiezaDiaria = response.fecha;
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
+
   private cargarClientes() {
     this.clientesService.getClientesReservaHabitacion(this.habitacion.idHabitacion).subscribe({
       next: (response) => {
@@ -111,6 +128,7 @@ export class FichaHabitacionComponent implements OnInit , OnDestroy{
         this.habitacion = response;
         this.cargarReservas();
         this.cargarClientes();
+        this.cargarLimpiadorDiario();
         console.log(response);
       },
       error: (error) => {

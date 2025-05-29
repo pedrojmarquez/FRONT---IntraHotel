@@ -158,7 +158,11 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
   }
 
   buscarDisponibilidad() {
-    this.fechaMinSalida.setDate(this.selecHabitacionForm.value.fechaEntrada.getDate() + 1);
+    // this.fechaMinSalida.setDate(this.selecHabitacionForm.value.fechaEntrada.getDate() + 1);
+    this.fechaMinSalida = new Date(this.selecHabitacionForm.get('fechaEntrada')?.value);
+
+    //le añadimos 1 dia
+    this.fechaMinSalida.setDate(this.fechaMinSalida.getDate() + 1);
     this.selecHabitacionForm.get('fechaSalida')?.setValue(this.fechaMinSalida);
     this.actualizarHabitacionesDisponibles();
     console.log("buscando Habitaciones")

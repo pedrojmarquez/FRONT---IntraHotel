@@ -21,7 +21,7 @@
     <div class="col-md-4">
 
       <!-- Card con el número de habitación -->
-      <div class="d-flex">
+      <div class="d-flex" >
         <div class="card text-center mb-3 text-white" style="border-radius: 1rem;width: 40%;height: auto; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);" [ngClass]="getEstadoClass(habitacion?.estadoHabitacion.nombre)">
           <div class="card-body">
             <h3 class="card-title display-4 text-white my-3 ">Nº {{ habitacion?.numeroHabitacion }}</h3>
@@ -29,36 +29,26 @@
         </div>
 
 
-        <div class=" mx-3 mt-3">
+        <div class=" mx-3 mt-3" style="border-right: 5px solid #79b860;width: 60%;height: 50%;">
           <p class="m-0"><b class="fw-bold fs-6">Tipo:</b> <i class="mx-2">{{ habitacion?.tipo }}</i></p>
           <p class="m-0"><b class="fw-bold fs-6">Capacidad:</b> <i class="mx-2">{{ habitacion?.capacidad }} personas</i></p>
           <p class="m-0"><b class="fw-bold fs-6">Precio por noche:</b> <i class="mx-2">{{ habitacion?.precioNoche | currency:'EUR' }}</i></p>
-          <p class="m-0"><b class="fw-bold fs-6">Estado actual:</b> <span class="badge mx-2" [ngClass]="getEstadoClass(habitacion?.estadoHabitacion.nombre)"><i>{{ habitacion?.estadoHabitacion?.nombre }}</i></span></p>
-
+          <p class="m-0 p-0"><b class="fw-bold fs-6">Estado actual:</b> <span class="badge mx-2" [ngClass]="getEstadoClass(habitacion?.estadoHabitacion.nombre)"><i>{{ habitacion?.estadoHabitacion?.nombre }}</i></span></p>
         </div>
       </div>
 
 
 
-      <!-- Card: Descripción -->
+      <!-- Card: Ultima limpieza diaria-->
       <div class="card mb-1" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
-        <div class="card-header">Descripción:</div>
-        <div class="card-body" >
-          {{ habitacion?.descripcion }}
-        </div>
-      </div>
-
-      <!-- Card: Ultimo mantenimiento -->
-      <div class="card mb-1" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
-        <div class="card-header"><i class="bi bi-wrench-adjustable me-2"></i>Último mantenimiento:</div>
+        <div class="card-header"><i class="bi bi-droplet me-2"></i>Última limpieza diaria:</div>
         <div class="card-body" >
           <div class="row">
             <div class="col">
-              {{ habitacion?.mantenidoPor?.nombre }} {{ habitacion?.mantenidoPor?.apellidos }}
-
+              {{ limpiadorDiario }}
             </div>
             <div class="col">
-              {{ habitacion?.mantenido | date: 'dd/MM/yyyy HH:mm' }}
+              {{ fechaLimpiezaDiaria }}
             </div>
           </div>
         </div>
@@ -79,13 +69,32 @@
         </div>
       </div>
 
+      <!-- Card: Ultimo mantenimiento -->
+      <div class="card mb-1" style="box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
+        <div class="card-header"><i class="bi bi-wrench-adjustable me-2"></i>Último mantenimiento:</div>
+        <div class="card-body" >
+          <div class="row">
+            <div class="col">
+              {{ habitacion?.mantenidoPor?.nombre }} {{ habitacion?.mantenidoPor?.apellidos }}
+
+            </div>
+            <div class="col">
+              {{ habitacion?.mantenido | date: 'dd/MM/yyyy HH:mm' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
 
 
 
     </div>
 
     <!-- Columna derecha (vacía por ahora) -->
-    <div class="col-md-8 d-flex flex-column" style="margin-top: 100px">
+    <div class="col-md-8 d-flex flex-column" >
+      <div class="mt-3 mb-1">
+        <p class="m-0"><b class="fw-bold fs-6">Descripción:</b> <i class="mx-2">{{ habitacion?.descripcion }}</i></p>
+      </div>
       <div class="mt-auto mb-1">
         <p class=" fs-5 m-0 mx-2 "><i class="bi bi-calendar-check-fill me-2"></i>Historial de reservas:</p>
         <p-table #dt [value]="reservas" [rows]="5" class="mi-tabla-sombra " >

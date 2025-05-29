@@ -289,7 +289,7 @@ export class HabitacionesComponent implements OnInit {
       case 'ocupada': return 'bg-ocupada';
       case 'limpieza': return 'bg-limpieza';
       case 'mantenimiento': return 'bg-mantenimiento';
-      case 'limpieza/mantenimiento': return 'bg-limp-mant';
+      case 'ocupada/mantenimiento': return 'bg-limp-mant';
       default: return 'bg-default';
     }
   }
