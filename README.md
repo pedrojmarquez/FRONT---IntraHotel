@@ -1,27 +1,68 @@
-# ProyectoFct
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.0.2.
+# Frontend - IntraHotel (Angular)
 
-## Development server
+Este es el frontend del sistema de gestión hotelera "IntraHotel", desarrollado con Angular. Está diseñado como una aplicación interna para empleados del hotel, permitiendo gestionar habitaciones, reservas, incidencias, limpieza y facturación.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 🧩 Funcionalidades
 
-## Code scaffolding
+- Visualización y filtrado de habitaciones por planta, estado, tipo y capacidad.
+- Gestión de incidencias y mantenimiento, con subida de imágenes desde dispositivos móviles.
+- Visualización de limpieza diaria y logs asociados.
+- Búsqueda avanzada de habitaciones, reservas y clientes.
+- Generación y descarga de facturas desde el panel de checkout.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🛠 Tecnologías utilizadas
 
-## Build
+- Angular 17
+- Bootstrap 5
+- PrimeNG
+- RxJS
+- HTML + CSS + TypeScript
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 📦 Versiones utilizadas
 
-## Running unit tests
+- Angular CLI: 15.0.2
+- Node.js: 14.20.0
+-  npm 6.14.17
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## 🚀 Instalación
 
-## Running end-to-end tests
+1. Clona el repositorio:
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+  git clone http://castelargitlab.duckdns.org:8085/pedromarquez/front-fct.git
+cd front-fct
+```
 
-## Further help
+2. Instala las dependencias:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+  npm install
+```
+
+
+
+
+3. Levanta el servidor de desarrollo:
+
+```bash
+  ng serve
+```
+
+Accede a `http://localhost:4200`.
+
+## 🔒 Acceso
+
+Requiere login de empleado registrado.
+
+## 📂 Estructura destacada
+
+- `components/` – Componentes principales.
+- `components/modals/` – Modales.
+- `services/` – Servicios Angular que consumen la API.
+- `models/` – Interfaces de datos.
+- `guards/` – Control de acceso.
+
+## 👨‍💻 Autor
+
+Desarrollado como Proyecto Final de Ciclo DAM por Pedro Javier Márquez Fabián.
