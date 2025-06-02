@@ -15,7 +15,7 @@ import {FacturasService} from "../../services/facturas.service";
 export class ReservasComponent implements OnInit , OnDestroy{
   numRreservas = 0;
   numHabitaciones = 0;
-  numConfirmadas = 0;
+  numMantenimiento = 0;
   numPendientes = 0;
   reservas: Reservas[];
   visible: any;
@@ -29,6 +29,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
   searchValue: string = '';  // Valor del input para búsqueda
   @ViewChild('dt') dt: any;
   estadosReserva: any[];
+  estadisticas: any;
 
   private subscription: Subscription;
 
@@ -38,6 +39,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
               private facturasService: FacturasService) {
     this.cargarReservas();
     this.cargarEstadosReservas();
+    this.cargarEstaisticas();
   }
 
   private cargarReservas() {
@@ -161,4 +163,39 @@ export class ReservasComponent implements OnInit , OnDestroy{
     });
   }
 
+  reservaEditada($event: any) {
+    this.cargarReservas();
+    const Toast = Swal.mixin({
+      toast: true,
+      position: "top-end",
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      }
+    });
+    Toast.fire({
+      icon: "success",
+      title: "Reserva editada correctamente"
+    });
+  }
+
+  private cargarEstaisticas() {
+    this.reservasService.getEstadisticas().subscribe({
+      next: (response) => {
+        console.log(response);
+        this.numHabitaciones = (response.numHabitaciones * 30) / 100;
+        this.numMantenimiento = response.numMantenimiento;
+        this.numPendientes = response.numPendientes;
+
+        console.log(this.numHabitaciones);
+
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    })
+  }
 }

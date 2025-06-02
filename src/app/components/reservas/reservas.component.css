@@ -207,14 +207,7 @@
   stroke: #e0e0e0;
 }
 
-::ng-deep .p-knob .p-knob-value {
-  stroke: #000000;  /*puedes personalizar por tipo de dato*/
-}
 
-::ng-deep .p-knob .p-knob-text {
-  fill: #333;
-  font-weight: bold;
-}
 
 
 

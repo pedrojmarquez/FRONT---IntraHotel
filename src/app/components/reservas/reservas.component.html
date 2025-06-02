@@ -5,29 +5,28 @@
       <div class="row mx-4 my-2">
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
+            <p-knob [(ngModel)]="numRreservas" [readonly]="true" [size]="100" [strokeWidth]="8" class="knob-totales"></p-knob>
             <div class="knob-title">Reservas Totales</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8" format="percentage"></p-knob>
-            <div class="knob-title">Nº Habitaciones Ocupadas</div>
+            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8" [max]="30" class="knob-ocupacion"   valueTemplate=" {{ numHabitaciones | number: '1.0-2'}}%"></p-knob>
+            <div class="knob-title">% de Ocupación</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numConfirmadas" [readonly]="true" [size]="100" [strokeWidth]="8"></p-knob>
-            <div class="knob-title">Reservas Confirmadas</div>
+            <p-knob [(ngModel)]="numMantenimiento" [readonly]="true" [size]="100" [strokeWidth]="8" class="knob-mantenimiento"  [max]="30"></p-knob>
+            <div class="knob-title">Nº Habitaciones en Mantenimiento</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8"
-                    valueColor="SlateGray" rangeColor="MediumTurquoise"></p-knob>
+            <p-knob [(ngModel)]="numPendientes" [readonly]="true" [size]="100" [strokeWidth]="8" class="knob-pendientes" [max]="this.reservas?.length"  ></p-knob>
             <div class="knob-title">Reservas Pendientes</div>
           </div>
         </div>
@@ -84,7 +83,10 @@
                   <ng-template #finalizada>
                     <i class="bi bi-file-earmark-arrow-down-fill puntero mx-3" style="color: #79b860" (click)="descargarFactura(reserva)"></i>
                   </ng-template>
-                  <i class="pi pi-pencil puntero mx-3" style="color: #0a97e8" (click)="this.reservaSeleccionada = reserva" data-bs-toggle="modal" data-bs-target="#modalEditarReserva"></i>
+                  <i *ngIf="reserva.estadosReserva.nombre !== 'Finalizada' else noeditable" class="pi pi-pencil puntero mx-3" style="color: #0a97e8" (click)="this.reservaSeleccionada = reserva" data-bs-toggle="modal" data-bs-target="#modalEditarReserva"></i>
+                  <ng-template #noeditable>
+                    <i class="pi pi-pencil mx-3" style="color: #8f8f8f"></i>
+                  </ng-template>
                 </td>
                 <td>{{ reserva.cliente.nombre }} {{ reserva.cliente.apellidos }}</td>
                 <td>{{ reserva.cliente.dni }}</td>
@@ -187,5 +189,5 @@
   <p-toast></p-toast>
   <app-check-in></app-check-in>
   <app-check-out [reservaSeleccionada]="reservaSeleccionada"></app-check-out>
-  <app-editar-reserva [reservaSeleccionada]="reservaSeleccionada"></app-editar-reserva>
+  <app-editar-reserva [reservaSeleccionada]="reservaSeleccionada" (reservaEditada)=" reservaEditada($event)" ></app-editar-reserva>
 </div>

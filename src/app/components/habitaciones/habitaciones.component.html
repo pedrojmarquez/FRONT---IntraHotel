@@ -224,17 +224,20 @@
               </form>
 
 
-              <!-- Tarjetas de habitaciones -->
-              <div class="grid-cards">
-                <div
-                  *ngFor="let hab of habitacionesEncontradas"
-                  class="card"
-                  [ngClass]="getEstadoClass(hab.estadoHabitacion.nombre)"
-                  (click)="verHabitacion(hab.idHabitacion)"
-                >
-                  <div class="numero-habitacion">{{ hab?.numeroHabitacion }}</div>
+              <!-- Contenedor scrollable para tarjetas -->
+              <div class="scroll-cards-container mt-3">
+                <div class="grid-cards">
+                  <div
+                    *ngFor="let hab of habitacionesEncontradas"
+                    class="card"
+                    [ngClass]="getEstadoClass(hab.estadoHabitacion.nombre)"
+                    (click)="verHabitacion(hab.idHabitacion)"
+                  >
+                    <div class="numero-habitacion">{{ hab?.numeroHabitacion }}</div>
+                  </div>
                 </div>
               </div>
+
 
 
 

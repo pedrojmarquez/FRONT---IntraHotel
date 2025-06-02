@@ -168,6 +168,15 @@ export class SeleccionHabitacionComponent implements AfterViewInit {
     console.log("buscando Habitaciones")
   }
 
+  buscarDisponibilidadSalida() {
+    this.fechaMinSalida = new Date(this.selecHabitacionForm.get('fechaSalida')?.value);
+
+
+    this.selecHabitacionForm.get('fechaSalida')?.setValue(this.fechaMinSalida);
+    this.actualizarHabitacionesDisponibles();
+    console.log("buscando Habitaciones")
+  }
+
   disminuirCantidad(servicio: string) {
     switch (servicio) {
       case 'spa':

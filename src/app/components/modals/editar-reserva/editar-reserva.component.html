@@ -24,9 +24,9 @@
                     <div class="col">
                       <div class="mb-3">
                         <label for="fechaSalida" class="form-label">Fecha de salida</label>
-                        <p-calendar *ngIf="fechaMaximaAmpliacion < this.fechaSalida else ampliacionAjustada"  id="fechaSalida"  formControlName="fechaSalida" [minDate]="this.fechaMinSalida" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                        <p-calendar (onSelect)="ajustarPrecio()" *ngIf="fechaMaximaAmpliacion < this.fechaSalida else ampliacionAjustada"  id="fechaSalida"  formControlName="fechaSalida" [minDate]="this.fechaMinSalida" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
                         <ng-template #ampliacionAjustada>
-                          <p-calendar   id="fechaSalidaAjustada"  formControlName="fechaSalida" [minDate]="this.fechaSalida" [maxDate]="this.fechaMaximaAmpliacion" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
+                          <p-calendar (onSelect)="ajustarPrecio()"  id="fechaSalidaAjustada"  formControlName="fechaSalida" [minDate]="this.fechaSalida" [maxDate]="this.fechaMaximaAmpliacion" [showIcon]="true"  [showTime]="true" dateFormat="dd/mm/yy" placeholder="Fecha de salida"></p-calendar>
                         </ng-template>
                       </div>
                     </div>
@@ -67,7 +67,7 @@
                             <div class="row">
                               <div class="col-3 form-check ">
                                 <label class="container form-check-label " style="margin-left: 2px">
-                                  <input class="form-check-input" type="checkbox" formControlName="Parking" id="Parking">
+                                  <input (change)="cambiarServiciosAdicionales()" class="form-check-input" type="checkbox" formControlName="Parking" id="Parking">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
@@ -86,7 +86,7 @@
                                   <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('spa')"></i>
                                 </ng-template>
                                 <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
-                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA" (change)="editarReservaForm.get('cantidadSpa')?.setValue(1)">
+                                  <input class="form-check-input" type="checkbox" formControlName="SPA" id="SPA" (change)="cambiarSpa()">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
@@ -108,7 +108,7 @@
                                   <i class="bi bi-plus puntero" style="color: #79b860" (click)="aumentarCantidad('desayuno')"></i>
                                 </ng-template>
                                 <label class="container form-check-label" style="padding-bottom: 24px;padding-left: 4px">
-                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno" (change)="editarReservaForm.get('cantidadDesayuno')?.setValue(1)">
+                                  <input class="form-check-input" type="checkbox" formControlName="Desayuno" id="Desayuno" (change)="cambiarDesayuno()">
                                   <div class="checkmark"></div>
                                 </label>
                               </div>
@@ -164,6 +164,9 @@
           </div>
         </div>
         <div class="modal-footer p-2">
+          <div class="card-body">
+            <p class="card-text mb-1"><strong>Importe Total:</strong> {{ this.precioTotal | currency : 'EUR' }}</p>
+          </div>
           <button type="button" class="btn text-white" style="background-color: #9c9999" data-bs-dismiss="modal" (click)="cerrarModal()">Cerrar</button>
           <button type="submit" class="btn text-white" style="background-color: #79b860">Editar</button>
         </div>

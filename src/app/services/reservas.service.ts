@@ -69,4 +69,13 @@ export class ReservasService {
     return this.authTokenService.get(`${this.ruta}/${idReserva}/servicios`);
   }
 
+  updateReservaServicios(reservaServicios: any[]) :Observable<any> {
+    return this.authTokenService.put(this.ruta + "/servicios-contratados/update", reservaServicios);
+  }
+
+
+  getEstadisticas(): Observable<any> {
+    return this.authTokenService.get(this.ruta + "/estadisticas");
+
+  }
 }

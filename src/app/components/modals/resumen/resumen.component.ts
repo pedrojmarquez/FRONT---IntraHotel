@@ -150,6 +150,9 @@ export class ResumenComponent implements OnInit,AfterViewInit,OnChanges {
               let reservaServicios = [];
               for (const servicio of this.serviciosContratados) {
                 console.log("aaaa"+this.cantidades[servicio.nombre]);
+                if(servicio.nombre == "Parking"){
+                  this.cantidades.Parking = this.calcularNoches(this.fechas.fechaEntrada, this.fechas.fechaSalida);
+                }
                 reservaServicios.push({
                   nombreServicio: servicio.nombre,
                   reserva: {
