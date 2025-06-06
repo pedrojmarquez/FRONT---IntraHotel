@@ -186,7 +186,7 @@ export class ReservasComponent implements OnInit , OnDestroy{
     this.reservasService.getEstadisticas().subscribe({
       next: (response) => {
         console.log(response);
-        this.numHabitaciones = (response.numHabitaciones * 30) / 100;
+        this.numHabitaciones = (response.numHabitaciones * 100) / 100;
         this.numMantenimiento = response.numMantenimiento;
         this.numPendientes = response.numPendientes;
 

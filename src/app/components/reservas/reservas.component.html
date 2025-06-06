@@ -12,14 +12,14 @@
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8" [max]="30" class="knob-ocupacion"   valueTemplate=" {{ numHabitaciones | number: '1.0-2'}}%"></p-knob>
+            <p-knob [(ngModel)]="numHabitaciones" [readonly]="true" [size]="100" [strokeWidth]="8" [max]="100" class="knob-ocupacion"   valueTemplate=" {{ numHabitaciones | number: '1.0-2'}}%"></p-knob>
             <div class="knob-title">% de Ocupación</div>
           </div>
         </div>
 
         <div class="col">
           <div class="knob-card">
-            <p-knob [(ngModel)]="numMantenimiento" [readonly]="true" [size]="100" [strokeWidth]="8" class="knob-mantenimiento"  [max]="30"></p-knob>
+            <p-knob [(ngModel)]="numMantenimiento" [readonly]="true" [size]="100" [strokeWidth]="8" class="knob-mantenimiento"  [max]="100"></p-knob>
             <div class="knob-title">Nº Habitaciones en Mantenimiento</div>
           </div>
         </div>

@@ -9,19 +9,20 @@ import {LimpiezaComponent} from "./components/limpieza/limpieza.component";
 import {MantenimientoComponent} from "./components/mantenimiento/mantenimiento.component";
 import {FichaHabitacionComponent} from "./components/ficha-habitacion/ficha-habitacion.component";
 import {FichaClienteComponent} from "./components/ficha-cliente/ficha-cliente.component";
+import { AuthGuard } from './guards/auth.guard';
+
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
-  { path: 'reservas', component: ReservasComponent },
-  { path: 'clientes', component: ClientesComponent },
-  { path: 'habitaciones', component: HabitacionesComponent },
-  { path: 'limpieza', component: LimpiezaComponent },
-  { path: 'mantenimiento', component: MantenimientoComponent },
-  { path: 'habitaciones/:id', component: FichaHabitacionComponent },
-  { path: 'cliente/:id', component: FichaClienteComponent },
-  {path: '**', component: LoginComponent}
-
+  { path: 'reservas', component: ReservasComponent, canActivate: [AuthGuard] },
+  { path: 'clientes', component: ClientesComponent, canActivate: [AuthGuard] },
+  { path: 'habitaciones', component: HabitacionesComponent, canActivate: [AuthGuard] },
+  { path: 'limpieza', component: LimpiezaComponent, canActivate: [AuthGuard] },
+  { path: 'mantenimiento', component: MantenimientoComponent, canActivate: [AuthGuard] },
+  { path: 'habitaciones/:id', component: FichaHabitacionComponent, canActivate: [AuthGuard] },
+  { path: 'cliente/:id', component: FichaClienteComponent, canActivate: [AuthGuard] },
+  { path: '**', redirectTo: '/login' }
 ];
 
 @NgModule({
