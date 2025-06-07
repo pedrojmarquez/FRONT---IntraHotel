@@ -13,7 +13,7 @@ Este es el frontend del sistema de gestión hotelera "IntraHotel", desarrollado 
 
 ## 🛠 Tecnologías utilizadas
 
-- Angular 17
+- Angular 15
 - Bootstrap 5
 - PrimeNG
 - RxJS
